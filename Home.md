@@ -10,9 +10,9 @@ Il est indépendant de toute IA externe obligatoire : **Node.js natif uniquement
 
 ## État actuel
 
-- Version : **0.2.0** · suite de tests : **122 PASS / 0 FAIL** (le 2026-09-06).
+- Version : **0.2.1** · suite de tests : **122 PASS / 0 FAIL** (le 2026-09-06).
 - Dépôt public : https://github.com/ducybrobin-ux/ProjetAIgg
-- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check).
+- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check), v0.2.1 (import BOM + retrait dossier privé).
 
 Voir [[État-du-projet]].
 

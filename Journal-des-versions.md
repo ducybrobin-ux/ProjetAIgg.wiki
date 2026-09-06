@@ -2,6 +2,14 @@
 
 Format : `[version] date — type : description`.
 
+## v0.2.1 — 2026-09-06 — finalisation N2 : import robuste + docs exactes
+
+- **Import CLI** : un BOM UTF-8 éventuel en tête du fichier `--file` est
+  ignoré (plus d'échec `JSON.parse` avec un fichier signé Windows/PowerShell).
+- Smoke de bout en bout validé : create → search → export → import → remove.
+- Cause de classement `notes` ajoutée à `LIBRARIES.md` (§18).
+- Suite de tests : **122 PASS / 0 FAIL**.
+
 ## v0.2.0 — 2026-09-06 — recherche niveau 2 + sens réels + aide CLI + docs-check
 
 - **Recherche bibliothèque niveau 2** : `searchL2(query, options)` — 
