@@ -1,0 +1,52 @@
+# Journal des versions
+
+Format : `[version] date — type : description`.
+
+## v0.1.3 — 2026-09-06 — carnet : entrées révocables, autonomie des tests
+
+- Nouvelle interaction `notebook.remove(id)` (suppression d'une expérience,
+  données locales uniquement).
+- `runTest()` du carnet **autonettoyant** (plus de trace après les tests).
+- Test `NOTEBOOK RÉEL` supprime son entrée et vérifie la suppression →
+  **94 PASS / 0 FAIL**.
+- CLI `notebook-del <id>`, API `POST /api/notebook/remove`, bouton
+  **supprimer** dans la console web.
+- Purge des données résiduelles de test ; les messages du tuteur sont exclus
+  de Git.
+
+## v0.1.2 — 2026-09-06 — correction naissance interactive
+
+- **Naissance interactive réparée depuis la release** : `process.stdin.close
+  is not a function` → remplacement par la fermeture stable de l'interface
+  `readline` (`rl.close()`).
+- Vérifié : naissance de bout en bout en bac à sable, exit 0, état `AWAKE`,
+  `status` correct ensuite.
+- Suite de tests à 93 PASS / 0 FAIL (le parcours TTY n'est pas couvert par
+  `tests/run-tests.js`).
+
+## v0.1.1 — 2026-09-05 — bibliothèques de spécialisation
+
+- Moteur `src/library.js` (100 % natif) : cycle de vie, sources, documents
+  (`NEVER_EXECUTED`), connaissances (provenance), compétences (jamais
+  `MASTERED` auto), curriculum, exercices, contradictions, annotations,
+  journal local, recherche niveau 1, import/export `aigg-library` v1.
+- Templates + exemples publics de structure (aucun savoir pré-rempli).
+- Privées par défaut (exclues du dépôt).
+- CLI `AIgg.cmd library …`, API `/api/libraries*`, onglet web « Bibliothèques ».
+- 93 PASS / 0 FAIL (+25 vérifications TEST_LIBRARIES).
+
+## v0.1.0 — 2026-09-05 — socle N0 + corpus du Prompt Maître
+
+- Naissance, identité immuable, tuteur, acte de naissance.
+- Mémoire 4 familles, journal NDJSON, sens (3 états), capacités, permissions
+  (moindre privilège), veille/réveil/âge, sauvegardes.
+- Registre d'outils + Contrat Commun ; outils `web`, `notebook`, `avatar`.
+- Console web du tuteur ; 8 états ; conversation honnête ; besoins ; apparence
+  contrôlée (HTML = corps visible) ; migration portable ; gestion d'erreurs
+  PROBLÈME/CAUSE/SOLUTION/ÉTAT ; licence MIT.
+- Tests du corpus : 68 vérifications PASS.
+
+## v0.0.1 — 2026-09-05 — embryon (avant audit)
+
+- Structure du socle, modules de base, tests 37 PASS. Historique remplacé par
+  un audit propre (aucune valeur perdue).

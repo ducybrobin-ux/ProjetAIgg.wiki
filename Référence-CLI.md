@@ -1,0 +1,75 @@
+# Référence CLI
+
+Lanceur officiel : **`AIgg.cmd`** (cmd et PowerShell, indépendant de la
+politique d'exécution Windows). Équivalent facultatif : `AIgg.ps1` (bloqué si
+la politique est `Restricted`).
+
+## Cycle de vie
+
+| Commande | Rôle |
+|---|---|
+| `.\AIgg.cmd birth` | Naissance interactive (nom, tuteur, e-mail, informations facultatives) |
+| `.\AIgg.cmd status` | État complet : identité, capacités, permissions, sens, outils, mémoire, âge |
+| `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
+| `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
+| `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (94 vérifications en v0.1.3) |
+
+## Conversation et mémoire
+
+| Commande | Rôle |
+|---|---|
+| `.\AIgg.cmd learn` | Apprentissage guidé (« apprends que X → confirmation ») |
+| `.\AIgg.cmd needs` | Liste des demandes d'AIgg (besoins) |
+
+## Outils — flux d'acquisition
+
+BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION → UTILISATION.
+
+| Commande | Rôle |
+|---|---|
+| `.\AIgg.cmd discover` | Outils découverts (registre) |
+| `.\AIgg.cmd propose <outil>` | Proposer l'acquisition d'un outil |
+| `.\AIgg.cmd authorize <outil>` | Autoriser (action du tuteur) |
+| `.\AIgg.cmd install <outil>` | Installer et acquérir la capacité |
+| `.\AIgg.cmd test <outil>` | Test réel (PASS / FAIL / BLOCKED / NOT_TESTED) |
+| `.\AIgg.cmd revoke <outil>` | Révoquer (permission + capacité) |
+
+## Outils installés
+
+| Commande | Rôle |
+|---|---|
+| `.\AIgg.cmd web-read <url>` | Lire une page web (via le contrat, outil `web`) |
+| `.\AIgg.cmd web-search <q>` | Recherche web (DuckDuckGo sans clé par défaut) |
+| `.\AIgg.cmd notebook-add <question> [hypothèse]` | Ajouter une expérience au carnet |
+| `.\AIgg.cmd notebook-del <id>` | Supprimer une expérience du carnet |
+| `.\AIgg.cmd avatar` | Générer la représentation SVG (déterministe, sans secret) |
+
+## Bibliothèques de spécialisation
+
+`.\AIgg.cmd library <sous-commande>` :
+
+| Commande | Rôle |
+|---|---|
+| `library list` | Liste (y compris les exemples publics) |
+| `library health` | Dossiers + modèles |
+| `library create <nom> --domain=<d> --private` | Créer une bibliothèque |
+| `library show <id>` | Afficher les détails |
+| `library source-add <id> <titre> --trust=A --type=PDF --url=...` | Ajouter une source |
+| `library knowledge-add <id> <contenu> --source=<sourceId>` | Ajouter une connaissance (avec provenance) |
+| `library competence-add <id> <nom>` | Ajouter une compétence (jamais MASTERED automatiquement) |
+| `library competence-set <id> <comp> MASTERED` | Changer d'état (exige une preuve du tuteur) |
+| `library contradiction-add <id> <a> <b>` | Signaler une contradiction |
+| `library note-add <id> <texte>` | Annotation du tuteur |
+| `library search <requête>` | Recherche locale niveau 1 |
+| `library export <id>` | Export au format `aigg-library` v1 |
+| `library remove <id>` | Supprimer (→ corbeille `_trash`) |
+
+## Serveur
+
+| Commande | Rôle |
+|---|---|
+| `.\AIgg.cmd server` | Console du tuteur → http://127.0.0.1:8070/ |
+
+Les commandes inconnues affichent l'aide et une gestion d'erreurs
+`PROBLÈME / CAUSE / SOLUTION / ÉTAT`.

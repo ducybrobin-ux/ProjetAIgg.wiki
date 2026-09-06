@@ -1,1 +1,63 @@
-Welcome to the ProjetAIgg wiki!
+# AIgg — au-delà du chatbot
+
+**AIgg** est l'incubateur d'un petit être numérique (l'« œuf ») : identité,
+mémoire, journal, capacités, permissions, besoins, apparence et outils.
+Il est indépendant de toute IA externe obligatoire : **Node.js natif uniquement**
+(`http`, `fs`, `crypto`, `readline`), aucune dépendance npm.
+
+> L'expérience : un être volontairement limité à ses débuts, mais capable de
+> grandir sous le contrôle d'un **tuteur** (moindre privilège).
+
+## État actuel
+
+- Version : **0.1.3** · suite de tests : **94 PASS / 0 FAIL** (le 2026-09-06).
+- Dépôt public : https://github.com/ducybrobin-ux/ProjetAIgg
+- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable).
+
+Voir [[État-du-projet]].
+
+## Fonctionnalités clés
+
+- **Naissance interactive** : nom, tuteur, acte de naissance, identité UUID immuable.
+- **Mémoire** en 4 familles (autobiographique, connaissances, relationnelle, procédurale), corrigeable.
+- **Journal** d'événements NDJSON.
+- **État interne** : 8 états (BORN → STOPPED), veille / réveil, âge.
+- **Sens** : détection réelle de l'écran, clavier, fichiers, horloge, réseau (DISPONIBLE / AUTORISÉ / ACTIF).
+- **Capacités et permissions** : moindre privilège, tout est bloqué par défaut.
+- **Contrat Commun** : toute action passe par IDENTIFIER → CAPACITÉ → PERMISSION → EXÉCUTER → JOURNALISER → RETOURNER → MÉMORISER.
+- **Conversation honnête** : « Je ne sais pas encore faire cela. » + cycle d'apprentissage « apprends que X → confirmation ».
+- **Besoins** : AIgg peut demander de l'aide au tuteur (visible dans la console).
+- **Apparence** : proposition → validation → application → journalisation ; le HTML est le corps visible.
+- **Outils** : `web` (lecture + recherche), `notebook` (carnet de laboratoire), `avatar` (SVG déterministe, sans secret).
+- **Bibliothèques de spécialisation** : environnement d'apprentissage structuré, privé par défaut.
+- **Console du tuteur** : interface web locale (http://127.0.0.1:8070/).
+- **Sauvegardes et migration** portables (continuité de l'AIgg_ID).
+
+## Premiers pas
+
+1. Installe un Node.js ≥ 18 (aucune dépendance npm).
+2. Lance `.\AIgg.cmd birth` dans le dossier `AIgg/` — réponds aux questions.
+3. Puis `.\AIgg.cmd status`, `.\AIgg.cmd server` (console web), `.\AIgg.cmd tests`.
+
+Détails : [[Démarrage-rapide]] et [[Référence-CLI]].
+
+## Principes non négociables
+
+- **Jamais de secrets dans le public** : identité, mémoire, journal, sauvegardes,
+  bibliothèques privées et clés restent hors du dépôt Git.
+- **Aucune fonction n'est déclarée terminée sans test réel** (PASS).
+- **Un outil externe n'est jamais le cerveau d'AIgg** : facultatif, révocable, permissionné.
+
+Voir [[Sécurité-et-vie-privée]].
+
+## Sommaire du wiki
+
+- [[État-du-projet]] — implémenté / partiel / prévu / bloqué, preuves par les tests.
+- [[Démarrage-rapide]] — installation et lancement.
+- [[Référence-CLI]] — toutes les commandes.
+- [[Architecture]] — modules, contrat commun, états, outils.
+- [[Outils]] — web, notebook, avatar, flux d'acquisition.
+- [[Bibliothèques-de-spécialisation]] — environs d'apprentissage structurés.
+- [[Sécurité-et-vie-privée]] — moindre privilège et frontière tuteur / AIgg.
+- [[Feuille-de-route]] — prochain travail et évolutions prévues.
+- [[Journal-des-versions]] — changelog v0.1.0 → v0.1.3.
