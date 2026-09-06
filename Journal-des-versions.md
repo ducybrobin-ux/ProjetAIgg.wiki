@@ -2,6 +2,13 @@
 
 Format : `[version] date — type : description`.
 
+## v0.2.2 — 2026-09-06 — installation portable vérifiée
+
+- AIgg installé sur un autre lecteur via `AIgg.cmd migrate` (continuité
+  d'identité) ; suite **122 PASS / 0 FAIL** validée sur le lecteur cible.
+- §21 des tests ne dépend plus du `README.md` racine du projet (inexistant
+  dans une copie portable) — lecture conditionnelle via `fs.existsSync`.
+
 ## v0.2.1 — 2026-09-06 — finalisation N2 : import robuste + docs exactes
 
 - **Import CLI** : un BOM UTF-8 éventuel en tête du fichier `--file` est
