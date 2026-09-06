@@ -2,6 +2,25 @@
 
 Format : `[version] date — type : description`.
 
+## v0.2.0 — 2026-09-06 — recherche niveau 2 + sens réels + aide CLI + docs-check
+
+- **Recherche bibliothèque niveau 2** : `searchL2(query, options)` — 
+  normalisation accents/casse/ponctuation, arrêts FR/EN/ES, racinisation,
+  classement pondéré et expliqué (cause par champ), filtres
+  bibliothèque/langue/type/statut/tags/provenance/limit, résultats multilingues.
+- **Import réel via CLI** : `library import --file=… [--confirm]` (aperçu par
+  défaut), remplacement d'une bibliothèque de même id ; `addKnowledge` /
+  `addSource` / `addDocument` enrichis (id stables, TITLE, TAGS, CONCEPTS,
+  LANGUAGE), dialectes `aigg-library` v1 acceptés.
+- **Sens réels (P9)** : sondes natives sans prérequis (Windows WINMM/WMI,
+  Linux ALSA/V4L2), états jamais inventés (sonde bloquée → `UNKNOWN`).
+- **Aide CLI `library` en français (P10)** reflétant le code réel.
+- **`docs-check` (P11)** : audit lecture seule (versions, compteurs de tests)
+  — `AIgg.cmd docs-check`.
+- Correction `library.remove()` (journal recréé avant déplacement vers `_trash`).
+- Dossier privé tuteur retiré du dépôt public.
+- Suite de tests : **122 PASS / 0 FAIL**.
+
 ## v0.1.3 — 2026-09-06 — carnet : entrées révocables, autonomie des tests
 
 - Nouvelle interaction `notebook.remove(id)` (suppression d'une expérience,

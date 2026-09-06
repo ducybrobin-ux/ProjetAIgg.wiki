@@ -31,7 +31,7 @@ Un outil non autorisé n'exécute jamais.
 | `journal.js` | journal NDJSON (pas de clé dupliquée) |
 | `capabilities.js` | organes acquis / rétractés |
 | `permissions.js` | permissions par défaut bloquées, autorisation/révocation |
-| `senses.js` | sens : DISPONIBLE / AUTORISÉ / ACTIF (détection réelle) |
+| `senses.js` | sens : DISPONIBLE / AUTORISE / ACTIF (sondes réelles : WINMM/WMI, ALSA/V4L2) |
 | `needs.js` | registre de besoins « demander au tuteur » |
 | `appearance.js` | apparence : PROPOSÉE → VALIDÉE → APPLIQUÉE → JOURNALISÉE |
 | `talk.js` | conversation honnête + cycle d'apprentissage |
@@ -39,7 +39,8 @@ Un outil non autorisé n'exécute jamais.
 | `contract.js` | pipeline du Contrat Commun |
 | `toolkit.js` | registre des outils, flux d'acquisition |
 | `migrate.js` | copie portable avec continuité AIgg_ID |
-| `library.js` | bibliothèques de spécialisation |
+| `library.js` | bibliothèques de spécialisation (recherche niveau 2, import/export) |
+| `docscheck.js` | audit lecture seule des docs (versions, compteurs) |
 | `server.js` | API HTTP + console web |
 
 ## États d'AIgg
@@ -80,8 +81,10 @@ révocation = permission + capacité.
 
 ## Limites connues (honnêtes)
 
-- Pas encore : e-mail, Google, GitHub (code source seulement), caméra, micro,
-  voix, hébergement, IA externe.
+- Pas encore : e-mail, Google, GitHub (code source seulement), voix, vision,
+  hébergement, IA externe.
+- Caméra et micro : **détection réelle** (sondes P9), mais pas encore d'usage
+  (voix, vision, enregistrement).
 - `web.search` nécessite un fournisseur dans `tools/web/providers.json`
   (généralement DuckDuckGo sans clé) ; les clés éventuelles ne vont jamais
   dans Git.

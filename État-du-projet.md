@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **94 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.2.0 · Suite de tests : **122 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -18,7 +18,7 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 | Journal NDJSON (sans clé dupliquée) | IMPLEMENTED | TEST_JOURNAL |
 | Capacités (acquis / non acquis) | IMPLEMENTED | TEST_IDENTITE + registres |
 | Permissions (moindre privilège, tout bloqué) | IMPLEMENTED | TEST_PERMISSIONS |
-| Sens (DISPONIBLE/AUTORISE/ACTIF) | IMPLEMENTED | TEST_SENS |
+| Sens (DISPONIBLE/AUTORISE/ACTIF) — détection réelle | IMPLEMENTED | TEST_SENS |
 | Veille / réveil / âge | IMPLEMENTED | TEST_IDENTITE + CLI |
 | 8 états (BORN→STOPPED), transition sécurisée | IMPLEMENTED | TEST_IDENTITE (etats_8) |
 | Sauvegarde / restauration (manifeste) | IMPLEMENTED | TEST_SAUVEGARDE / TEST_RESTAURATION |
@@ -37,10 +37,10 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 | Le HTML = corps visible (variables CSS pilotées) | IMPLEMENTED | smoke (style.css / --ap-*) |
 | Migration / copie portable (continuité AIgg_ID) | IMPLEMENTED | TEST_MIGRATION |
 | Gestion d'erreurs PROBLÈME/CAUSE/SOLUTION/ÉTAT | IMPLEMENTED | CLI `AIgg.js` (web-read, migrate, catch) |
-| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 68 vérifications |
+| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 122 vérifications |
 | Licence MIT | IMPLEMENTED | LICENSE (racine) + package.json |
 
-## Bibliothèques de spécialisation (testé réellement)
+## Bibliothèques de spécialisation — cahier appliqué (testé réellement)
 
 | Composant | Statut | Preuve |
 |---|---|---|
@@ -50,11 +50,23 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 | Document / code jamais exécuté | IMPLEMENTED | TEST_LIBRARIES (`document_jamais_execute`) |
 | Compétence jamais `MASTERED` automatiquement | IMPLEMENTED | TEST_LIBRARIES (`competence_jamais_mastered_auto`) |
 | Contradictions signalées (OPEN → RESOLVED) | IMPLEMENTED | TEST_LIBRARIES |
-| Recherche niveau 1 (correspondance locale) | IMPLEMENTED | TEST_LIBRARIES |
+| Annotations du tuteur | IMPLEMENTED | TEST_LIBRARIES |
+| Journal local par bibliothèque | IMPLEMENTED | TEST_LIBRARIES |
+| Recherche niveaux 1 et 2 (multilingue FR/EN/ES, normalisation, classement expliqué) | IMPLEMENTED | TEST_LIBRARIES (recherche_n2_*) |
 | Export / import `aigg-library` v1 (analyse pour confirmer) | IMPLEMENTED | TEST_LIBRARIES |
+| Import via CLI (`import --file=… [--confirm]`) | IMPLEMENTED | CLI testé (aperçu par défaut) |
 | Privée par défaut (hors dépôt public) | IMPLEMENTED | `.gitignore` (libraries/* sauf examples/) |
-| API HTTP `/api/libraries*` + onglet web « Bibliothèques » | IMPLEMENTED | smoke HTTP réel |
-| CLI `AIgg.cmd library …` | IMPLEMENTED | testé réellement (health/list/search) |
+| Exemples publics sans savoir inventé | IMPLEMENTED | TEST_LIBRARIES (`exemples_sans_savoir_invente`) |
+| API HTTP `/api/libraries*` + onglet web « Bibliothèques » | IMPLEMENTED | smoke HTTP réel (create/source/knowledge/search/export/delete) |
+| CLI `AIgg.cmd library …` + aide française | IMPLEMENTED | testé réellement (health/list/search/create/remove/import) |
+
+## Petits travaux P9-P11 (pack du tuteur — testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| P9 — Sondes sens réelles (Windows WINMM/WMI, Linux ALSA/V4L2) | IMPLEMENTED | TEST_SENS (sens_sonde_winmm_honnete, sens_bloque_unknown) |
+| P10 — Aide CLI `library` en français reflétant le code réel | IMPLEMENTED | `AIgg.cmd library`, LIBRARIES.md, STATE/CHANGELOG |
+| P11 — `docs-check` : audit docs/versions/compteurs, lecture seule | IMPLEMENTED | TEST_DOCS_CHECK (docs_check_ok, docs_check_detecte_divergence) |
 
 ## PARTIAL (existe, mais limité / à renforcer)
 
@@ -62,7 +74,6 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 |---|---|
 | Communication e-mail (Gmail…) | PARTIAL — architecture outil prête, aucun connecteur e-mail encore. |
 | Recherche Web multi-sources | PARTIAL — DuckDuckGo sans clé implémenté ; Gmail/Drive/Maps non |
-| Sens réels de la machine | PARTIAL — détection écran/clavier/fichiers/horloge/réseau ; micro/caméra/voix déclarés non disponibles |
 | Web `web.search` | PARTIAL — nécessite réseau ; testée réellement (3 résultats) le 2026-09-05 |
 
 ## PLANNED (prévu, non fait — on ne prétend pas le contraire)
@@ -73,7 +84,7 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 - Voix (synthèse + reconnaissance), vision (caméra).
 - Hébergement Web et publication contrôlée (PHASE 6-7).
 - Acquisition autonome d'outils sous contrôle du tuteur (PHASE 8).
-- `MOURIR` (fin d'instance) : capacité prévue, non acquise.
+- `MOURIR` (fin d'instance) : procédure explicite requise.
 
 ## BLOCKED (bloqué — obstacle réel identifié)
 
@@ -81,6 +92,5 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.1.3 · Suite de tests : **
 |---|---|---|
 | Exécution de scripts `.ps1` sur la machine du tuteur | Politique PowerShell `Restricted` | Utiliser `AIgg.cmd` |
 | Recherche Web hors-ligne | Aucun réseau | Le test passe en `BLOCKED` (jamais `PASS` mensonger) |
-| Recherche bibliothèque niveau 2 (similarité, multilingue) | Non implémenté | Prévu dans les évolutions du cahier (§18, §24) |
 
 Le détail du prochain travail est dans [[Feuille-de-route]].

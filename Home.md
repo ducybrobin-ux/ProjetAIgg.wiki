@@ -10,9 +10,9 @@ Il est indépendant de toute IA externe obligatoire : **Node.js natif uniquement
 
 ## État actuel
 
-- Version : **0.1.3** · suite de tests : **94 PASS / 0 FAIL** (le 2026-09-06).
+- Version : **0.2.0** · suite de tests : **122 PASS / 0 FAIL** (le 2026-09-06).
 - Dépôt public : https://github.com/ducybrobin-ux/ProjetAIgg
-- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable).
+- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check).
 
 Voir [[État-du-projet]].
 
@@ -22,14 +22,18 @@ Voir [[État-du-projet]].
 - **Mémoire** en 4 familles (autobiographique, connaissances, relationnelle, procédurale), corrigeable.
 - **Journal** d'événements NDJSON.
 - **État interne** : 8 états (BORN → STOPPED), veille / réveil, âge.
-- **Sens** : détection réelle de l'écran, clavier, fichiers, horloge, réseau (DISPONIBLE / AUTORISÉ / ACTIF).
+- **Sens** : détection réelle de la machine — écran, clavier, fichiers, horloge,
+  réseau, et sonde micro / camera / haut-parleurs (DISPONIBLE / AUTORISE / ACTIF,
+  jamais d'état inventé).
 - **Capacités et permissions** : moindre privilège, tout est bloqué par défaut.
 - **Contrat Commun** : toute action passe par IDENTIFIER → CAPACITÉ → PERMISSION → EXÉCUTER → JOURNALISER → RETOURNER → MÉMORISER.
 - **Conversation honnête** : « Je ne sais pas encore faire cela. » + cycle d'apprentissage « apprends que X → confirmation ».
 - **Besoins** : AIgg peut demander de l'aide au tuteur (visible dans la console).
 - **Apparence** : proposition → validation → application → journalisation ; le HTML est le corps visible.
 - **Outils** : `web` (lecture + recherche), `notebook` (carnet de laboratoire), `avatar` (SVG déterministe, sans secret).
-- **Bibliothèques de spécialisation** : environnement d'apprentissage structuré, privé par défaut.
+- **Bibliothèques de spécialisation** : environnement d'apprentissage
+  structuré, privé par défaut, avec recherche **niveau 2 multilingue**
+  (FR/EN/ES) et import/export via CLI.
 - **Console du tuteur** : interface web locale (http://127.0.0.1:8070/).
 - **Sauvegardes et migration** portables (continuité de l'AIgg_ID).
 
@@ -60,4 +64,4 @@ Voir [[Sécurité-et-vie-privée]].
 - [[Bibliothèques-de-spécialisation]] — environs d'apprentissage structurés.
 - [[Sécurité-et-vie-privée]] — moindre privilège et frontière tuteur / AIgg.
 - [[Feuille-de-route]] — prochain travail et évolutions prévues.
-- [[Journal-des-versions]] — changelog v0.1.0 → v0.1.3.
+- [[Journal-des-versions]] — changelog v0.1.0 → v0.2.0.

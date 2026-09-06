@@ -58,12 +58,15 @@ Les contradictions entre connaissances sont **signalées et conservées** :
 `knowledge_a`, `knowledge_b`, statut `OPEN` puis `RESOLVED` après arbitrage du
 tuteur. On ne supprime jamais silencieusement un conflit.
 
-## Recherche (niveau 1)
+## Recherche (niveau 2 — implémenté)
 
-`search(requête, [bibliothèque])` : correspondance (insensible à la casse)
-dans les connaissances, documents et sources. Recherche **locale** ;
-l'import/export réel, le calcul de similarité et le multilingue sont du
-**niveau 2** (prévu, non implémenté).
+`searchL2(requête, options)` : normalisation accents/casse/ponctuation,
+arrêts FR/EN/ES, racinisation, classement pondéré et expliqué (`exact`, `title`,
+`tags`, `concepts`, `content`, `notes`, `provenance`), filtres
+`library` / `language` / `type` / `status` / `tags` / `provenance` / `limit`.
+Résultats multilingues. Disponible en CLI (`library search`), API
+(`GET /api/libraries/search`) et console web (sélecteurs Langue / Type,
+score + cause).
 
 ## Import / Export (`aigg-library` v1)
 

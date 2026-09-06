@@ -12,7 +12,7 @@
 ```powershell
 # Télécharge la dernière release (ou clone le dépôt)
 # https://github.com/ducybrobin-ux/ProjetAIgg/releases
-# Décompresse le fichier (ex. dans G:\ProjetAIgg-0.1.3\), puis :
+# Décompresse le fichier (ex. dans G:\ProjetAIgg-0.2.0\), puis :
 cd AIgg
 ```
 
@@ -33,7 +33,8 @@ Ou simplement `.\AIgg.cmd` sans arguments sur une installation fraîche.
 ```powershell
 .\AIgg.cmd status          # identité, état, capacités, permissions, sens
 .\AIgg.cmd server          # console du tuteur → http://127.0.0.1:8070/
-.\AIgg.cmd tests           # auto-diagnostics (94 vérifications, PASS/FAIL réels)
+.\AIgg.cmd tests           # auto-diagnostics (122 vérifications, PASS/FAIL réels)
+.\AIgg.cmd docs-check      # audit des docs (versions, compteurs) — lecture seule
 ```
 
 La console web s'ouvre dans le navigateur sur `http://127.0.0.1:8070/`

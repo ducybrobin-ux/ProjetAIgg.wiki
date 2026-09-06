@@ -1,6 +1,6 @@
 # Feuille de route
 
-Organisé avec le tuteur (2026-09-06, v0.1.3 publiée). Priorité d'ordre
+Organisé avec le tuteur (2026-09-06, v0.2.0 publiée). Priorité d'ordre
 décroissant ; chaque item garde un critère observable. Une fonction n'est
 jamais déclarée terminée sans test réel (PASS).
 
@@ -18,13 +18,13 @@ jamais déclarée terminée sans test réel (PASS).
       (réglé en v0.1.3).
 - [x] Test mémoire : l'entrée `{question:'test', answer:'ok'}` est supprimée à
       la fin (réglé en v0.1.3 ; 0 résidu constaté).
-- [ ] Observer si le mode `library` CLI a besoin d'une aide en français plus
-      détaillée (`AIgg.cmd library` sans argument l'affiche déjà).
+- [x] Aide CLI `library` détaillée en français (`AIgg.cmd library` sans
+      argument) → **P10, fait en v0.2.0**.
+- [x] Recherche bibliothèque **niveau 2** : multilingue FR/EN/ES, classement
+      expliqué, filtres, import réel CLI (P9-P11 + N2, fait en v0.2.0).
 
 ## Évolutions prévues par les cahiers (non commencées — on ne prétend pas le contraire)
 
-- [ ] Recherche bibliothèque **niveau 2** : import/export réel multi-fournisseur,
-      calcul de similarité, multilingue (§18 et §24 du cahier bibliothèque).
 - [ ] Communication externe e-mail (PHASE 4 du Prompt Maître).
 - [ ] Connecteurs Gmail / Drive / Docs / Sheets (PHASE 4-5).
 - [ ] IA externe comme OULE (porté par Connecteurs IA : outil, jamais le cerveau).

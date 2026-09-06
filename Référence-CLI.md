@@ -13,7 +13,8 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (94 vérifications en v0.1.3) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (122 vérifications en v0.2.0) |
+| `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
 
@@ -61,7 +62,8 @@ BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION 
 | `library competence-set <id> <comp> MASTERED` | Changer d'état (exige une preuve du tuteur) |
 | `library contradiction-add <id> <a> <b>` | Signaler une contradiction |
 | `library note-add <id> <texte>` | Annotation du tuteur |
-| `library search <requête>` | Recherche locale niveau 1 |
+| `library import --file=<fichier> [--confirm]` | Importer (aperçu par défaut, remplace si même id) |
+| `library search <requête> [--language=..] [--type=..] [--tags=..] ...` | Recherche niveau 2 multilingue (FR/EN/ES, filtres, score + cause) |
 | `library export <id>` | Export au format `aigg-library` v1 |
 | `library remove <id>` | Supprimer (→ corbeille `_trash`) |
 
