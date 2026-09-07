@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.2.2 · Suite de tests : **122 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.0 · Suite de tests : **123 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -24,7 +24,7 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.2.2 · Suite de tests : **
 | Sauvegarde / restauration (manifeste) | IMPLEMENTED | TEST_SAUVEGARDE / TEST_RESTAURATION |
 | Interface web (console tuteur) | IMPLEMENTED | TEST_INTERFACE + smoke HTTP |
 | Registre d'outils + Contrat Commun | IMPLEMENTED | TEST_PERMISSIONS, TEST_CONTRAT |
-| Outils web / notebook / avatar | IMPLEMENTED | TEST_OUTILS / TEST_RECHERCHE |
+| Outils web / notebook / avatar / email | IMPLEMENTED | TEST_OUTILS / TEST_RECHERCHE |
 
 ## Corpus du Prompt Maître — 2e descente (testé réellement)
 
@@ -37,7 +37,7 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.2.2 · Suite de tests : **
 | Le HTML = corps visible (variables CSS pilotées) | IMPLEMENTED | smoke (style.css / --ap-*) |
 | Migration / copie portable (continuité AIgg_ID) | IMPLEMENTED | TEST_MIGRATION |
 | Gestion d'erreurs PROBLÈME/CAUSE/SOLUTION/ÉTAT | IMPLEMENTED | CLI `AIgg.js` (web-read, migrate, catch) |
-| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 122 vérifications |
+| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 123 vérifications |
 | Licence MIT | IMPLEMENTED | LICENSE (racine) + package.json |
 
 ## Bibliothèques de spécialisation — cahier appliqué (testé réellement)
@@ -68,19 +68,32 @@ Dernière mise à jour : 2026-09-06 · CORE_VERSION 0.2.2 · Suite de tests : **
 | P10 — Aide CLI `library` en français reflétant le code réel | IMPLEMENTED | `AIgg.cmd library`, LIBRARIES.md, STATE/CHANGELOG |
 | P11 — `docs-check` : audit docs/versions/compteurs, lecture seule | IMPLEMENTED | TEST_DOCS_CHECK (docs_check_ok, docs_check_detecte_divergence) |
 
+## Communication externe — PHASE 4 (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Outil `email` (manifeste + moteur SMTP natif RFC 5321) | IMPLEMENTED | `tools/email/` (manifest.json + email.js) |
+| Envoi réel (EHLO/MAIL/RCPT/DATA, dot-stuffing, sans dépendance npm) | IMPLEMENTED | `test_outil_email` (serveur SMTP local, message reçu) |
+| Config tutorielle `tools/email/config.json` (hors Git) | IMPLEMENTED | `.gitignore` + test de découverte |
+| Traçabilité `outbox/` (SENT/FAILED, privé) | IMPLEMENTED | `email log` / `/api/email/log` |
+| CLI `email send/status/log` + aide FR | IMPLEMENTED | `AIgg.cmd email` (testé réellement) |
+| API `/api/email/send` (POST) via Contrat Commun | IMPLEMENTED | serveur (route + smoke HTTP réel) |
+| Bloqué par défaut (moindre privilège) | IMPLEMENTED | `DEFAULT_TOOLS_BLOCKED` |
+| Réception e-mail (IMAP/POP3) | PARTIAL | non encore fait — connecteurs Google (CONN) en cours |
+
 ## PARTIAL (existe, mais limité / à renforcer)
 
 | Composant | État réel |
 |---|---|
-| Communication e-mail (Gmail…) | PARTIAL — architecture outil prête, aucun connecteur e-mail encore. |
+| Communication e-mail (Gmail…) | PARTIAL — **envoi SMTP natif fait (v0.3.0)** ; réception IMAP et connecteur Gmail non faites |
 | Recherche Web multi-sources | PARTIAL — DuckDuckGo sans clé implémenté ; Gmail/Drive/Maps non |
 | Web `web.search` | PARTIAL — nécessite réseau ; testée réellement (3 résultats) le 2026-09-05 |
 
 ## PLANNED (prévu, non fait — on ne prétend pas le contraire)
 
-- Communication externe via e-mail (PHASE 4 du Prompt Maître).
-- Connecteurs Gmail / Drive / Docs / Sheets (PHASE 4-5).
-- IA externe comme OULE (porté par Connecteurs IA : outil, jamais le cerveau).
+- Connecteurs Gmail / Drive / Docs / Sheets (P2 — CONN, prochain chantier)
+  à scopes minimaux ; réception e-mail Gmail via connecteur (MAIL, PHASE 4).
+- IA externe comme outil (porté par Connecteurs IA : outil, jamais le cerveau).
 - Voix (synthèse + reconnaissance), vision (caméra).
 - Hébergement Web et publication contrôlée (PHASE 6-7).
 - Acquisition autonome d'outils sous contrôle du tuteur (PHASE 8).

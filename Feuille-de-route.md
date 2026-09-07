@@ -22,12 +22,16 @@ jamais déclarée terminée sans test réel (PASS).
       argument) → **P10, fait en v0.2.0**.
 - [x] Recherche bibliothèque **niveau 2** : multilingue FR/EN/ES, classement
       expliqué, filtres, import réel CLI (P9-P11 + N2, fait en v0.2.0).
+- [x] Envoi e-mail SMTP natif (PHASE 4) → **fait en v0.3.0** ; réception IMAP
+      et connecteur Gmail restent à faire (MAIL).
 
 ## Évolutions prévues par les cahiers (non commencées — on ne prétend pas le contraire)
 
-- [ ] Communication externe e-mail (PHASE 4 du Prompt Maître).
-- [ ] Connecteurs Gmail / Drive / Docs / Sheets (PHASE 4-5).
-- [ ] IA externe comme OULE (porté par Connecteurs IA : outil, jamais le cerveau).
+- [ ] **P2 — Connecteurs Google** (Gmail / Drive / Docs / Sheets) à scopes
+      minimaux (prochain chantier, CONN).
+- [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,
+      PHASE 4) — envoi SMTP déjà livré en v0.3.0.
+- [ ] **P4 — IA externe** comme outil facultatif, jamais le cerveau (EXT_AI).
 - [ ] Voix (synthèse + reconnaissance), vision (caméra).
 - [ ] Hébergement Web et publication contrôlée (PHASE 6-7).
 - [ ] `MOURIR` (fin d'instance) : procédure explicite requise.

@@ -20,6 +20,7 @@ CLI : `discover`, `propose`, `authorize`, `install`, `test`, `revoke`.
 | `web` | RECHERCHER | `web.read` (fetch HTML), `web.search` (DuckDuckGo sans clé) | « J'ai besoin d'information » | oui (fetch natif) | oui | PASS |
 | `notebook` | LABORATOIRE | `add`, `list`, `get`, `setResult`, `remove` | « J'ai besoin d'expérimenter » | oui | oui | PASS |
 | `avatar` | REPRESENTATION | `generate` (SVG local déterministe) | « J'ai besoin d'une représentation » | oui | oui | PASS |
+| `email` | COMMUNICATION | `send` (SMTP natif), `log` (outbox), `status` | « J'ai besoin de communiquer à distance » | oui (net natif) | oui | PASS (serveur SMTP local réel) |
 
 ## Détails par outil
 
@@ -45,13 +46,28 @@ CLI : `discover`, `propose`, `authorize`, `install`, `test`, `revoke`.
 - Test réel : vérifie la génération et l'absence de secrets (AIgg_ID,
   e-mail tuteur) dans le SVG.
 
+### email (`tools/email/`) — PHASE 4, communication externe
+- Envoi de courrier via **SMTP natif** (RFC 5321 : EHLO / MAIL FROM / RCPT TO /
+  DATA / QUIT, dot-stuffing) — **aucune dépendance npm** (module `net`).
+- **Configuration tutorielle** : `tools/email/config.json` — `host`, `port`,
+  `from`, `timeout_ms`. Hors Git (fichier ignoré).
+- **Traçabilité** : chaque envoi est journalisé dans `outbox/` (privé) avec
+  statut SENT / FAILED — `email log` / `/api/email/log`.
+- **Test réel** : `runTest()` démarre un serveur SMTP local sur un port
+  éphémère, envoie un message et vérifie sa réception (autonettoyant, aucun
+  réseau externe requis).
+- **Limites honnêtes** : envoi uniquement. Aucune authentification, aucun
+  STARTTLS, aucune lecture de boîte aux lettres (IMAP/POP3) — réception prévue
+  via le connecteur Gmail dans la phase CONN.
+
 ## Outils bloqués par défaut (moindre privilège)
 
 `powershell`, `git`, `github`, `web`, `gmail`, `google_drive`, `google_docs`,
 `google_sheets`, `google_calendar`, `google_maps`, `gemini`, `notebook`,
 `camera`, `microphone`, `voice_synthesis`, `voice_recognition`,
-`cloud_storage`, `social`, `avatar`, `hosting` — tous `authorized: false`
-jusqu'à décision explicite du tuteur (CLI `authorize` ou console web).
+`cloud_storage`, `social`, `avatar`, `hosting`, `email` — tous
+`authorized: false` jusqu'à décision explicite du tuteur (CLI `authorize` ou
+console web).
 
 ## Demandes liées aux outils
 

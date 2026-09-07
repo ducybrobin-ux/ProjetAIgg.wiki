@@ -10,9 +10,9 @@ Il est indépendant de toute IA externe obligatoire : **Node.js natif uniquement
 
 ## État actuel
 
-- Version : **0.2.2** · suite de tests : **122 PASS / 0 FAIL** (le 2026-09-06).
+- Version : **0.3.0** · suite de tests : **123 PASS / 0 FAIL** (le 2026-09-07).
 - Dépôt public : https://github.com/ducybrobin-ux/ProjetAIgg
-- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check), v0.2.1 (import BOM + retrait dossier privé), v0.2.2 (installation portable).
+- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check), v0.2.1 (import BOM + retrait dossier privé), v0.2.2 (installation portable), v0.3.0 (envoi e-mail SMTP natif).
 
 Voir [[État-du-projet]].
 
@@ -30,7 +30,7 @@ Voir [[État-du-projet]].
 - **Conversation honnête** : « Je ne sais pas encore faire cela. » + cycle d'apprentissage « apprends que X → confirmation ».
 - **Besoins** : AIgg peut demander de l'aide au tuteur (visible dans la console).
 - **Apparence** : proposition → validation → application → journalisation ; le HTML est le corps visible.
-- **Outils** : `web` (lecture + recherche), `notebook` (carnet de laboratoire), `avatar` (SVG déterministe, sans secret).
+- **Outils** : `web` (lecture + recherche), `notebook` (carnet de laboratoire), `avatar` (SVG déterministe, sans secret), `email` (envoi SMTP natif, outbox tracé).
 - **Bibliothèques de spécialisation** : environnement d'apprentissage
   structuré, privé par défaut, avec recherche **niveau 2 multilingue**
   (FR/EN/ES) et import/export via CLI.
@@ -60,8 +60,8 @@ Voir [[Sécurité-et-vie-privée]].
 - [[Démarrage-rapide]] — installation et lancement.
 - [[Référence-CLI]] — toutes les commandes.
 - [[Architecture]] — modules, contrat commun, états, outils.
-- [[Outils]] — web, notebook, avatar, flux d'acquisition.
+- [[Outils]] — web, notebook, avatar, email, flux d'acquisition.
 - [[Bibliothèques-de-spécialisation]] — environs d'apprentissage structurés.
 - [[Sécurité-et-vie-privée]] — moindre privilège et frontière tuteur / AIgg.
 - [[Feuille-de-route]] — prochain travail et évolutions prévues.
-- [[Journal-des-versions]] — changelog v0.1.0 → v0.2.0.
+- [[Journal-des-versions]] — changelog v0.1.0 → v0.3.0.

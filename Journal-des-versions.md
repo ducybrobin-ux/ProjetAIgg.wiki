@@ -2,6 +2,25 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.0 — 2026-09-07 — outil email (envoi SMTP natif, PHASE 4)
+
+- **Première communication externe réelle** : outil `email`
+  (`tools/email/`) — envoi de courrier via SMTP **100 % natif** (RFC 5321,
+  EHLO/MAIL/RCPT/DATA/QUIT, dot-stuffing), **aucune dépendance npm**.
+- **Test réel** : `runTest()` démarre un serveur SMTP local sur port éphémère,
+  envoie un message et vérifie sa réception (autonettoyant) → PASS.
+- **Config tutorielle** : `tools/email/config.json` (`host`, `port`, `from`,
+  `timeout_ms`) — **hors Git**.
+- **Traçabilité** : journal `outbox/` (privé) — chaque envoi avec
+  statut SENT / FAILED.
+- **CLI** : `email send|status|log` (+ `authorize email`, `install email`) ;
+  **API** : `/api/email/send` (POST), `/api/email/log` (GET) via le Contrat
+  Commun ; **web** : bouton d'envoi.
+- **Moindre privilège** : `email` ajouté aux outils bloqués par défaut ;
+  envoi `send_external=false` par défaut ; aucun secret dans Git.
+- Suite de tests : **123 PASS / 0 FAIL** (`test_outil_email` ajouté,
+  `outils_essentiels` étendu à 4 outils).
+
 ## v0.2.2 — 2026-09-06 — installation portable vérifiée
 
 - AIgg installé sur un autre lecteur via `AIgg.cmd migrate` (continuité

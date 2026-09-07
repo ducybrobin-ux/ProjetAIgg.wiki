@@ -29,6 +29,7 @@ Exclus du dépôt Git (`.gitignore`) :
 - bibliothèques privées du tuteur et `libraries/_trash/` (seuls
   `libraries/examples/` sont publics — structure sans savoir pré-rempli) ;
 - `tools/*/providers.json` (clés éventuelles) ;
+- `tools/email/config.json` (configuration SMTP du tuteur — espace privé) ;
 - `web/public/avatar.svg` (artefact généré localement) ;
 - `.env`, clés, certificats.
 
@@ -36,6 +37,9 @@ Règles :
 - aucun mot de passe / token / clé privée dans Git, HTML, JS public, journal,
   mémoire, prompt, README public ;
 - l'e-mail du tuteur n'apparaît que dans `core/identity.json` (exclu) ;
+- l'outil `email` ne contient aucun secret : hôte/port/expéditeur dans
+  `tools/email/config.json` (hors Git), envoi `send_external=false` par défaut,
+  chaque envoi journalisé dans `outbox/` (privé) ;
 - test automatisé : avatar et pages publiques vérifiés sans secret.
 
 ## Frontière tuteur / AIgg / outils

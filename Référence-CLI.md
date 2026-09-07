@@ -13,7 +13,7 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (122 vérifications en v0.2.0) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (123 vérifications en v0.3.0) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
@@ -45,6 +45,9 @@ BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION 
 | `.\AIgg.cmd notebook-add <question> [hypothèse]` | Ajouter une expérience au carnet |
 | `.\AIgg.cmd notebook-del <id>` | Supprimer une expérience du carnet |
 | `.\AIgg.cmd avatar` | Générer la représentation SVG (déterministe, sans secret) |
+| `.\AIgg.cmd email status` | Config SMTP + outbox (outil `email`) |
+| `.\AIgg.cmd email send --to=<dest> --subject=<s> --body=<b> [--host=.. --port=..]` | Envoyer un e-mail (via le contrat, outil `email`) — nécessite `authorize email` + `install email` |
+| `.\AIgg.cmd email log` | Journal `outbox/` (SENT / FAILED) |
 
 ## Bibliothèques de spécialisation
 
