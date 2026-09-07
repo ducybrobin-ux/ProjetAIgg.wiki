@@ -30,6 +30,7 @@ Exclus du dépôt Git (`.gitignore`) :
   `libraries/examples/` sont publics — structure sans savoir pré-rempli) ;
 - `tools/*/providers.json` (clés éventuelles) ;
 - `tools/email/config.json` (configuration SMTP du tuteur — espace privé) ;
+- `tools/gmail/config.json` (base d'API surchargable — espace privé) ;
 - `web/public/avatar.svg` (artefact généré localement) ;
 - « `vault/` » (coffre-fort local — même chiffré, il n'est jamais publié) ;
 - `.env`, clés, certificats.
@@ -42,6 +43,20 @@ Règles :
   `tools/email/config.json` (hors Git), envoi `send_external=false` par défaut,
   chaque envoi journalisé dans `outbox/` (privé) ;
 - test automatisé : avatar et pages publiques vérifiés sans secret.
+
+## Connecteur Gmail — moindre privilège et secrets dans le coffre
+
+- Outil `gmail` : accès via l'API Gmail v1, **scope minimal
+  `gmail.metadata`** par défaut ; `read` corps complet exige
+  `gmail.readonly`, `send` exige `gmail.send` — tout dépassement est refusé.
+- Le `access_token` et les scopes accordés vivent dans le **vault** (clés
+  `gmail.access_token`, `gmail.scopes`), jamais dans Git, journal, mémoire
+  ou aide CLI.
+- Aucun envoi automatique : chaque `send` passe par le Contrat Commun
+  (permission + capacité) et est tracé dans `outbox/`.
+- Connecteur **révocable** (`revoke gmail`, `vault rm gmail.access_token`).
+- Limite honnête : moteur testé contre une API simulée locale ; l'accès réel
+  exige les identifiants OAuth2 du tuteur.
 
 ## Coffre-fort local (vault)
 

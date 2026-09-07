@@ -33,9 +33,10 @@ jamais déclarée terminée sans test réel (PASS).
 
 ## Évolutions prévues par les cahiers (non commencées — on ne prétend pas le contraire)
 
-- [ ] **P2 — Connecteurs Google** (Gmail / Drive / Docs / Sheets) à scopes
-      minimaux (prochain chantier, CONN) — les identifiants Google seront
-      rangés dans le **coffre-fort `vault`** (v0.3.1), jamais dans Git.
+- [x] **P2 — Connecteur Gmail** (moteur de l'API v1, scopes minimaux, secrets
+      dans le coffre) — **fait en v0.3.2** ; OAuth2 réel en attente des
+      identifiants Google du tuteur. Prochain : Drive / Docs / Sheets
+      (mêmes règles : scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,
       PHASE 4) — envoi SMTP déjà livré en v0.3.0.
 - [ ] **P4 — IA externe** comme outil facultatif, jamais le cerveau (EXT_AI).

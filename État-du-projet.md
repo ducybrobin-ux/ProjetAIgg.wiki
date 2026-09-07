@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.1 · Suite de tests : **132 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.2 · Suite de tests : **134 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -37,7 +37,7 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.1 · Suite de tests : **
 | Le HTML = corps visible (variables CSS pilotées) | IMPLEMENTED | smoke (style.css / --ap-*) |
 | Migration / copie portable (continuité AIgg_ID) | IMPLEMENTED | TEST_MIGRATION |
 | Gestion d'erreurs PROBLÈME/CAUSE/SOLUTION/ÉTAT | IMPLEMENTED | CLI `AIgg.js` (web-read, migrate, catch) |
-| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 132 vérifications |
+| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 134 vérifications |
 | Licence MIT | IMPLEMENTED | LICENSE (racine) + package.json |
 
 ## Bibliothèques de spécialisation — cahier appliqué (testé réellement)
@@ -92,20 +92,33 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.1 · Suite de tests : **
 | Mot de passe court refusé (min 8), mauvais mdp → BLOCKED | IMPLEMENTED | testé réellement (`sam` refusé) |
 | Tests autonettoyants (aucune trace après coup) | IMPLEMENTED | 9 vérifications VAULT |
 
+## Connecteur Gmail (P2) — API Gmail v1 à scopes minimaux (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Outil `gmail` (manifeste + moteur natif) | IMPLEMENTED | `tools/gmail/` (manifest.json + gmail.js) |
+| Opérations `list` / `read` / `send` (100 % natif, zéro dépendance npm) | IMPLEMENTED | `test_outil_gmail` (API simulée locale, token Bearer vérifié) |
+| Moindre privilège : `gmail.metadata` par défaut, refus sans scope | IMPLEMENTED | `gmail_scope_minimal` |
+| Token + scopes dans le coffre (vault), jamais dans Git | IMPLEMENTED | clés `gmail.access_token` / `gmail.scopes` — `.gitignore` |
+| CLI `gmail status/list/read/send` + aide FR | IMPLEMENTED | `AIgg.cmd gmail` (testé réellement) |
+| Envoi tracé `outbox/` (SENT/FAILED) | IMPLEMENTED | `gmail.js` logRecord |
+| Bloqué par défaut, Contrat Commun | IMPLEMENTED | `DEFAULT_TOOLS_BLOCKED` + contract |
+| OAuth2 réel (identifiants Google du tuteur) | PARTIAL | en attente — moteur testé contre API simulée locale |
+
 ## PARTIAL (existe, mais limité / à renforcer)
 
 | Composant | État réel |
 |---|---|
-| Communication e-mail (Gmail…) | PARTIAL — **envoi SMTP natif fait (v0.3.0)** ; réception IMAP et connecteur Gmail non faites |
+| Communication e-mail (Gmail…) | PARTIAL — **envoi SMTP natif fait (v0.3.0)** ; connecteur Gmail fait (moteur, v0.3.2) ; OAuth2 réel en attente ; réception IMAP non faite |
 | Recherche Web multi-sources | PARTIAL — DuckDuckGo sans clé implémenté ; Gmail/Drive/Maps non |
 | Web `web.search` | PARTIAL — nécessite réseau ; testée réellement (3 résultats) le 2026-09-05 |
 
 ## PLANNED (prévu, non fait — on ne prétend pas le contraire)
 
-- Connecteurs Gmail / Drive / Docs / Sheets (P2 — CONN, prochain chantier)
-  à scopes minimaux ; réception e-mail Gmail via connecteur (MAIL, PHASE 4).
-  Les identifiants Google seront rangés dans le **coffre-fort (`vault`)**,
-  jamais dans Git.
+- Connecteurs Drive / Docs / Sheets (P2 — CONN, suite) à scopes minimaux ;
+  réception e-mail Gmail via connecteur (MAIL, PHASE 4). Gmail : moteur fait
+  (v0.3.2), OAuth2 réel en attente. Les identifiants Google seront rangés
+  dans le **coffre-fort (`vault`)**, jamais dans Git.
 - IA externe comme outil (porté par Connecteurs IA : outil, jamais le cerveau).
 - Voix (synthèse + reconnaissance), vision (caméra).
 - Hébergement Web et publication contrôlée (PHASE 6-7).

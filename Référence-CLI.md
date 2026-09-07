@@ -13,7 +13,7 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (132 vérifications en v0.3.1) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (134 vérifications en v0.3.2) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
@@ -48,6 +48,22 @@ BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION 
 | `.\AIgg.cmd email status` | Config SMTP + outbox (outil `email`) |
 | `.\AIgg.cmd email send --to=<dest> --subject=<s> --body=<b> [--host=.. --port=..]` | Envoyer un e-mail (via le contrat, outil `email`) — nécessite `authorize email` + `install email` |
 | `.\AIgg.cmd email log` | Journal `outbox/` (SENT / FAILED) |
+
+## Connecteur Gmail
+
+`.\AIgg.cmd gmail <sous-commande>` (token + scopes dans le coffre, classe
+`--password=` ou `AIGG_VAULT_PASSWORD`) :
+
+| Commande | Rôle |
+|---|---|
+| `gmail status` | État (base API, scopes présents, opérations possibles) |
+| `gmail list [--max=<n>]` | Métadonnées des messages (scope `gmail.metadata`) |
+| `gmail read --id=<id> [--format=metadata\|full]` | Lire un message (corps complet : `gmail.readonly`) |
+| `gmail send --to=<dest> --from=<exp> --subject=<s> --body=<b>` | Envoyer (scope `gmail.send`), tracé `outbox/` |
+
+Préparation (par le tuteur) : projet Google Cloud + OAuth2, puis
+`vault put gmail.access_token "<token>"` et `vault put gmail.scopes "[…]"` ;
+reste à autoriser/installer l'outil (`authorize gmail`, `install gmail`).
 
 ## Coffre-fort (vault)
 

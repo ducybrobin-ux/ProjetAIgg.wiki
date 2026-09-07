@@ -2,6 +2,28 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.2 — 2026-09-07 — connecteur Gmail (P2, scopes minimaux)
+
+- **Outil `gmail`** (`tools/gmail/`) : moteur **100 % natif** de l'API Gmail
+  v1 — `list` (métadonnées), `read`, `send` — `fetch` Node ≥ 18, aucune
+  dépendance npm.
+- **Moindre privilège** : scope minimal `gmail.metadata` par défaut ; corps
+  complet exige `gmail.readonly`, envoi exige `gmail.send` — tout dépassement
+  est refusé explicitement.
+- **Secrets dans le coffre** : `gmail.access_token` et `gmail.scopes` rangés
+  dans le `vault` (AES-256-GCM, hors Git), mot de passe fourni à chaque
+  commande, jamais stocké.
+- **Envoi tracé** dans `outbox/` (SENT/FAILED, même dossier que `email`) ;
+  chaque action via le Contrat Commun ; bloqué par défaut.
+- CLI `AIgg.cmd gmail status|list|read|send` + aide FR ;
+  `tools/gmail/config.json` hors Git.
+- **Test réel** : API Gmail simulée locale (token Bearer vérifié, refus sans
+  scope, coffre temporaire autonettoyé) — suite **134 PASS / 0 FAIL**.
+- Re-migration portable : **G: remonté** le 2026-09-07 — v0.3.2 installée,
+  suite **134 PASS / 0 FAIL** sur place.
+- Limite honnête : l'accès réel exige les identifiants OAuth2 du tuteur
+  (projet Google Cloud) rangés dans le coffre.
+
 ## v0.3.1 — 2026-09-07 — coffre-fort local chiffré (vault)
 
 - **Coffre-fort local `vault`** : secrets (mot de passe boîte e-mail, tokens
