@@ -12,6 +12,12 @@ jamais déclarée terminée sans test réel (PASS).
       critère : aucune erreur console, données visibles après rechargement.
 - [ ] Décider de la prochaine fonctionnalité et le noter avant de commencer.
 
+## Tâches ponctuelles en attente
+
+- [ ] **Re-migrer l'installation portable en v0.3.0** : le lecteur G: n'étant
+      plus monté (2026-09-07), une fois remonté, relancer la suite sur place
+      (123 PASS attendus) — portabilité déjà prouvée en v0.2.2.
+
 ## Améliorations techniques courtes
 
 - [x] Carnet de laboratoire : `runTest()` et le test nettoyent leurs entrées
