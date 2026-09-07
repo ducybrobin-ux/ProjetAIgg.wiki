@@ -17,6 +17,9 @@ jamais déclarée terminée sans test réel (PASS).
 - [x] **Re-migrer l'installation portable en v0.3.1** : lecteur G: remonté
       (2026-09-07) — migration ok (561 fichiers, continuité AIgg_ID vérifiée),
       suite **132 PASS / 0 FAIL** validée sur place.
+- [x] **Re-migrer l'installation portable en v0.3.2** (connecteur Gmail) :
+      le 2026-09-07 — migration ok (593 fichiers, AIgg_ID
+      `4b2d9d01-…-b316fd6` conservé), suite **134 PASS / 0 FAIL** sur place.
 
 ## Améliorations techniques courtes
 
