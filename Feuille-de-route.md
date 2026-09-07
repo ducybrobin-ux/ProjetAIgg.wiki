@@ -14,9 +14,9 @@ jamais déclarée terminée sans test réel (PASS).
 
 ## Tâches ponctuelles en attente
 
-- [ ] **Re-migrer l'installation portable en v0.3.1** : le lecteur G: n'étant
-      plus monté (2026-09-07), une fois remonté, relancer la suite sur place
-      (132 PASS attendus) — portabilité déjà prouvée en v0.2.2.
+- [x] **Re-migrer l'installation portable en v0.3.1** : lecteur G: remonté
+      (2026-09-07) — migration ok (561 fichiers, continuité AIgg_ID vérifiée),
+      suite **132 PASS / 0 FAIL** validée sur place.
 
 ## Améliorations techniques courtes
 
