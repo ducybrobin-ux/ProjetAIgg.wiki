@@ -14,9 +14,9 @@ jamais déclarée terminée sans test réel (PASS).
 
 ## Tâches ponctuelles en attente
 
-- [ ] **Re-migrer l'installation portable en v0.3.0** : le lecteur G: n'étant
+- [ ] **Re-migrer l'installation portable en v0.3.1** : le lecteur G: n'étant
       plus monté (2026-09-07), une fois remonté, relancer la suite sur place
-      (123 PASS attendus) — portabilité déjà prouvée en v0.2.2.
+      (132 PASS attendus) — portabilité déjà prouvée en v0.2.2.
 
 ## Améliorations techniques courtes
 
@@ -34,7 +34,8 @@ jamais déclarée terminée sans test réel (PASS).
 ## Évolutions prévues par les cahiers (non commencées — on ne prétend pas le contraire)
 
 - [ ] **P2 — Connecteurs Google** (Gmail / Drive / Docs / Sheets) à scopes
-      minimaux (prochain chantier, CONN).
+      minimaux (prochain chantier, CONN) — les identifiants Google seront
+      rangés dans le **coffre-fort `vault`** (v0.3.1), jamais dans Git.
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,
       PHASE 4) — envoi SMTP déjà livré en v0.3.0.
 - [ ] **P4 — IA externe** comme outil facultatif, jamais le cerveau (EXT_AI).

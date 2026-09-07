@@ -31,6 +31,7 @@ Exclus du dépôt Git (`.gitignore`) :
 - `tools/*/providers.json` (clés éventuelles) ;
 - `tools/email/config.json` (configuration SMTP du tuteur — espace privé) ;
 - `web/public/avatar.svg` (artefact généré localement) ;
+- « `vault/` » (coffre-fort local — même chiffré, il n'est jamais publié) ;
 - `.env`, clés, certificats.
 
 Règles :
@@ -41,6 +42,17 @@ Règles :
   `tools/email/config.json` (hors Git), envoi `send_external=false` par défaut,
   chaque envoi journalisé dans `outbox/` (privé) ;
 - test automatisé : avatar et pages publiques vérifiés sans secret.
+
+## Coffre-fort local (vault)
+
+- Les secrets (tokens OAuth des connecteurs, mots de passe d'une boîte
+  e-mail, identifiants applicatifs) vont dans `vault/vault.json`, chiffré en
+  **AES-256-GCM** avec clé dérivée par **scrypt** (natif, zéro dépendance).
+- Le **mot de passe du coffre n'est jamais stocké** : fourni à chaque commande
+  (`AIGG_VAULT_PASSWORD` ou `--password=`) et absent de tout fichier.
+- `vault/` est **hors Git** : même chiffré, jamais publié.
+- Mot de passe court refusé (min 8) ; mauvais mot de passe → BLOCKED ; si le
+  mot de passe est perdu, les secrets sont illisibles (par conception).
 
 ## Frontière tuteur / AIgg / outils
 

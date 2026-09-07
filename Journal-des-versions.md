@@ -2,6 +2,21 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.1 — 2026-09-07 — coffre-fort local chiffré (vault)
+
+- **Coffre-fort local `vault`** : secrets (mot de passe boîte e-mail, tokens
+  OAuth des futurs connecteurs) chiffrés en **AES-256-GCM**, clé dérivée par
+  **scrypt** (natif, zéro dépendance npm).
+- **Mot de passe jamais stocké** : fourni à chaque commande via
+  `AIGG_VAULT_PASSWORD` ou `--password=` ; absent de Git, journal, mémoire.
+- **`vault/` hors Git** (`.gitignore`) : même chiffré, jamais publié.
+- CLI : `AIgg.cmd vault init|put|get|list|rm|wipe|status` (+ aide FR).
+- Mot de passe court refusé (min 8), mauvais mot de passe → BLOCKED.
+- 9 vérifications VAULT ajoutées (tests autonettoyants) — suite **132 PASS /
+  0 FAIL**, docs et état alignés.
+- Préparation P2 : les identifiants Google prêts à être rangés dans le coffre
+  quand les connecteurs seront implémentés.
+
 ## v0.3.0 — 2026-09-07 — outil email (envoi SMTP natif, PHASE 4)
 
 - **Première communication externe réelle** : outil `email`

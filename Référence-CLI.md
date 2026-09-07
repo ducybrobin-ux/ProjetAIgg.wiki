@@ -13,7 +13,7 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (123 vérifications en v0.3.0) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (132 vérifications en v0.3.1) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
@@ -48,6 +48,23 @@ BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION 
 | `.\AIgg.cmd email status` | Config SMTP + outbox (outil `email`) |
 | `.\AIgg.cmd email send --to=<dest> --subject=<s> --body=<b> [--host=.. --port=..]` | Envoyer un e-mail (via le contrat, outil `email`) — nécessite `authorize email` + `install email` |
 | `.\AIgg.cmd email log` | Journal `outbox/` (SENT / FAILED) |
+
+## Coffre-fort (vault)
+
+`.\AIgg.cmd vault <sous-commande> [--password=...]` (ou variable d'environnement `AIGG_VAULT_PASSWORD`) :
+
+| Commande | Rôle |
+|---|---|
+| `vault init` | Créer le coffre (`vault/vault.json`, chiffré AES-256-GCM) |
+| `vault put <clé> <valeur>` | Stocker un secret (mot de passe, token OAuth…) |
+| `vault get <clé>` | Récupérer un secret (nécessite le bon mot de passe) |
+| `vault list` | Lister les clés (sans les valeurs) |
+| `vault rm <clé>` | Supprimer une clé |
+| `vault wipe` | Détruire tout le coffre (destructif) |
+| `vault status` | État du coffre (format, version, chiffrement, hors Git) |
+
+Le mot de passe n'est **jamais stocké** : à fournir à chaque commande. Mot de
+passe court refusé (min 8 caractères) ; mauvais mot de passe → BLOCKED.
 
 ## Bibliothèques de spécialisation
 

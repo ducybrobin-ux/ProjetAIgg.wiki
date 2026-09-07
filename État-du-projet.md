@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.0 · Suite de tests : **123 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.1 · Suite de tests : **132 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -37,7 +37,7 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.0 · Suite de tests : **
 | Le HTML = corps visible (variables CSS pilotées) | IMPLEMENTED | smoke (style.css / --ap-*) |
 | Migration / copie portable (continuité AIgg_ID) | IMPLEMENTED | TEST_MIGRATION |
 | Gestion d'erreurs PROBLÈME/CAUSE/SOLUTION/ÉTAT | IMPLEMENTED | CLI `AIgg.js` (web-read, migrate, catch) |
-| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 123 vérifications |
+| Tests du corpus (13 tests nommés) | IMPLEMENTED | tests/run-tests.js, 132 vérifications |
 | Licence MIT | IMPLEMENTED | LICENSE (racine) + package.json |
 
 ## Bibliothèques de spécialisation — cahier appliqué (testé réellement)
@@ -81,6 +81,17 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.0 · Suite de tests : **
 | Bloqué par défaut (moindre privilège) | IMPLEMENTED | `DEFAULT_TOOLS_BLOCKED` |
 | Réception e-mail (IMAP/POP3) | PARTIAL | non encore fait — connecteurs Google (CONN) en cours |
 
+## Coffre-fort local (vault) — secrets chiffrés (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Chiffrement **AES-256-GCM** + KDF **scrypt** (natif, zéro dépendance) | IMPLEMENTED | `src/vault.js` + tests va vault |
+| Mot de passe jamais stocké (env `AIGG_VAULT_PASSWORD` / `--password=`) | IMPLEMENTED | TEST_VAULT (secret_jamais_clair) |
+| `vault/` hors Git (même chiffré) | IMPLEMENTED | `.gitignore` (`vault/`) + status test |
+| CLI `vault init/put/get/list/rm/wipe/status` + aide FR | IMPLEMENTED | testé réellement (init→put→get→rm→wipe) |
+| Mot de passe court refusé (min 8), mauvais mdp → BLOCKED | IMPLEMENTED | testé réellement (`sam` refusé) |
+| Tests autonettoyants (aucune trace après coup) | IMPLEMENTED | 9 vérifications VAULT |
+
 ## PARTIAL (existe, mais limité / à renforcer)
 
 | Composant | État réel |
@@ -93,6 +104,8 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.0 · Suite de tests : **
 
 - Connecteurs Gmail / Drive / Docs / Sheets (P2 — CONN, prochain chantier)
   à scopes minimaux ; réception e-mail Gmail via connecteur (MAIL, PHASE 4).
+  Les identifiants Google seront rangés dans le **coffre-fort (`vault`)**,
+  jamais dans Git.
 - IA externe comme outil (porté par Connecteurs IA : outil, jamais le cerveau).
 - Voix (synthèse + reconnaissance), vision (caméra).
 - Hébergement Web et publication contrôlée (PHASE 6-7).
