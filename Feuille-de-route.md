@@ -49,9 +49,12 @@ jamais déclarée terminée sans test réel (PASS).
       état + anneau de couleur), CLI `appearance`, console web enrichie.
 - [ ] **P1 — Communication proactive (COM)** — **première phase faite en v0.3.4** :
       conversation persistée, questions ouvertes au tuteur (état `WAITING` réel),
-      proactivité honnête au réveil (digest). **Apprentissage continu en
-      v0.3.5** : relecture de la mémoire au réveil, révision des acquis, boucle
-      journal→mémoire (état `LEARNING` réel, planification INFORMATION).
+      proactivité honnête au réveil (digest). **Presets de connaissances faits en
+      v0.3.5** : AIgg connaît déjà Python (`learn python`, 27 connaissances),
+      la conversation relit sa mémoire (réponse depuis les acquis, sans invention).
+      **Apprentissage continu en v0.3.6** : relecture de la mémoire au réveil,
+      révision des acquis, boucle journal→mémoire (état `LEARNING` réel,
+      planification INFORMATION).
 - [ ] **P2 — Connecteur Drive / Docs / Sheets** (suite CONN) : mêmes règles
       (scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,

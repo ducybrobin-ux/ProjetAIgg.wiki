@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.4 · Suite de tests : **160 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.5 · Suite de tests : **167 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -131,7 +131,21 @@ Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.4 · Suite de tests : **
 | État `LEARNING` réel (transition journalisée), confirmation → `AWAKE` | IMPLEMENTED | `etat_learning_prop`, `etat_waiting_confirmation`, `apprentissage_valide_etat_awake` |
 | CLI `talk` / `messages [answer]` / `wake` → digest | IMPLEMENTED | `AIgg.cmd talk/messages` (testé) + aide FR |
 | Badge clignotant + réponse in situ dans l'onglet Demandes (web) | IMPLEMENTED | web/public (app.js, index.html, style.css) |
-| Apprentissage continu (relecture mémoire au réveil, boucle journal→mémoire) | PLANNED | v0.3.5 |
+| Apprentissage continu (relecture mémoire au réveil, boucle journal→mémoire) | PLANNED | v0.3.6 |
+
+## Presets de connaissances — AIgg connaît déjà Python (v0.3.5, testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Module presets (`src/presets.js` : `listPresets` / `loadPreset`) | IMPLEMENTED | `presets_liste`, `presets_python_load` |
+| Chargement idempotent (jamais de doublon, rechargement sûr) | IMPLEMENTED | `presets_python_idempotent` |
+| Preset inconnu refusé proprement | IMPLEMENTED | `presets_inconnu` |
+| Preset `python` : 27 connaissances fondamentales chargées en mémoire (`PRESET`, confiance 0.85, validées) | IMPLEMENTED | `presets_memoire` (recollect ≥ 10) |
+| Tracé `PRESET_LOADED` dans le journal | IMPLEMENTED | `presets_journal` |
+| CLI `learn python` (+ `learn` sans argument = mode guidé) | IMPLEMENTED | `AIgg.cmd learn python` (testé réellement, idempotent) |
+| Relecture mémoire par la conversation (`KNOWLEDGE_RECALL`) | IMPLEMENTED | réponse réelle : « quel type de null en python ? » → depuis mémoire (testé tuteur) |
+| Sûreté : preset = connaissances seulement (jamais une capacité ni un outil) | IMPLEMENTED | source `PRESET`, données hors Git |
+| Tests autonettoyants préservant les connaissances pré-existantes | IMPLEMENTED | suite v0.3.5 complète, 167 PASS / 0 FAIL |
 
 ## PARTIAL (existe, mais limité / à renforcer)
 

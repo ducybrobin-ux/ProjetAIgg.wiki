@@ -2,6 +2,29 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.5 — 2026-09-10 — presets de connaissances (AIgg connaît déjà Python)
+
+- **Presets de connaissances** : module `src/presets.js` — `listPresets()`,
+  `loadPreset()`, fiches par domaine dans `src/presets/*.json`, chargement
+  **idempotent** (jamais de doublon), tracé `PRESET_LOADED`, entrées source
+  `PRESET` (confiance 0.85, statut validé).
+- **Preset `python`** : **27 connaissances fondamentales** (blocs par
+  indentation, `None`, types, fonctions/paramètres, classes et héritage, GIL,
+  slicing, listes/dicts/sets/tuples, décorateurs, générateurs, `dataclass`,
+  annotations, `with`/`try`/`assert`, POO, modules, *args/**kwargs, lambda,
+  mémoire/GC, exceptions, `fstrings`, PEP 8…).
+- **CLI** : `AIgg.cmd learn python` charge le preset (idempotent) ; `learn`
+  sans argument reste le mode guidé interactif.
+- **Relecture mémoire par la conversation** (`KNOWLEDGE_RECALL`) : quand la
+  question du tuteur ressemble à une question mémorisée (≥ 0.6 de mots
+  significatifs communs, ≥ 2 mots), AIgg répond depuis sa mémoire — **jamais
+  d'invention** : sinon il avoue ignorer.
+- Suite complète : **167 PASS / 0 FAIL** (7 nouveaux autonettoyants :
+  `presets_liste`, `presets_python_load`, `presets_python_domaine`,
+  `presets_python_idempotent`, `presets_inconnu`, `presets_memoire`,
+  `presets_journal` — le nettoyage préserve les connaissances pré-existantes
+  du tuteur).
+
 ## v0.3.4 — 2026-09-10 — communication proactive (P1-COM)
 
 - **Conversation persistée** : module `src/conversation.js` (append/history/

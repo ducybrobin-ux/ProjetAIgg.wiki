@@ -21,6 +21,7 @@ la politique est `Restricted`).
 | Commande | Rôle |
 |---|---|
 | `.\AIgg.cmd learn` | Apprentissage guidé (« apprends que X → confirmation ») |
+| `.\AIgg.cmd learn python` | Charge le preset de connaissances Python (27 connaissances, idempotent) |
 | `.\AIgg.cmd needs` | Liste des demandes d'AIgg (besoins) |
 | `.\AIgg.cmd talk <texte>` | Conversation one-shot persistée |
 | `.\AIgg.cmd messages [answer <id> <rép>]` | Liste des demandes en attente / répondre au tuteur |
