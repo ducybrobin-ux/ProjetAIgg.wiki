@@ -2,6 +2,30 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.3 — 2026-09-07 — apparence avancée (P2-APP)
+
+- **États visuels complets** : `STATE_COLORS` — 8 couleurs d'état
+  (BORN/AWAKE/LEARNING/THINKING/WAITING/SLEEPING/PAUSED/STOPPED) contrôlées
+  par le tuteur, `appearance.json` version 2, compatibilité avec les fichiers
+  v1 (`mergeSchema` migre sans rien perdre).
+- **Avatar vivant** : variantes SVG par état (yeux ouverts/fermés/demi,
+  bouche, anneau de couleur d'état, `data-state`) — l'avatar reflète l'état.
+- **CLI `appearance`** : `status|set|reset|suggest|apply|drop|avatar [état]`
+  + aide française complète (`APPEARANCE_HELP_FR`).
+- **Console web enrichie** : badge coloré de l'état, 8 sélecteurs de couleurs
+  d'état dans l'onglet Apparence, anneau avatar dynamique, variables CSS
+  `--ap-state-*`.
+- **Routes serveur** : `POST /api/appearance/set` et `/api/appearance/reset` ;
+  avatar régénéré après `/api/sleep` et `/api/wake`.
+- **Sûreté** : `appearance set` commandé par le tuteur uniquement (journalisé),
+  aucun chemin pour AIgg de changer son apparence lui-même ; avatar jamais
+  porteur de secret ou d'identifiant.
+- Suite complète : **142 PASS / 0 FAIL** (8 nouveaux : `apparence_state_colors`,
+  `apparence_state_color`, `apparence_merge_retrocompat`, `apparence_reset`,
+  `apparence_reset_journalise`, `avatar_etats_variantes`, `avatar_data_state`,
+  `avatar_anneau_couleur`).
+- Re-migration portable : **G: à remonter** en v0.3.3 (étape suivante).
+
 ## v0.3.2 — 2026-09-07 — connecteur Gmail (P2, scopes minimaux)
 
 - **Outil `gmail`** (`tools/gmail/`) : moteur **100 % natif** de l'API Gmail

@@ -13,7 +13,7 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (134 vérifications en v0.3.2) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (142 vérifications en v0.3.3) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
@@ -44,7 +44,13 @@ BESOIN → RECHERCHE → PROPOSITION → AUTORISATION → TEST → INSTALLATION 
 | `.\AIgg.cmd web-search <q>` | Recherche web (DuckDuckGo sans clé par défaut) |
 | `.\AIgg.cmd notebook-add <question> [hypothèse]` | Ajouter une expérience au carnet |
 | `.\AIgg.cmd notebook-del <id>` | Supprimer une expérience du carnet |
-| `.\AIgg.cmd avatar` | Générer la représentation SVG (déterministe, sans secret) |
+| `.\AIgg.cmd avatar [état]` | Générer la représentation SVG (déterministe, sans secret) ; avec un état (BORN/AWAKE/…) : variante de celui-ci + anneau de couleur d'état |
+| `.\AIgg.cmd appearance status` | État de l'apparence (version, couleur d'état, champs) |
+| `.\AIgg.cmd appearance set <clé>=<valeur> ...` | Modifier l'apparence (COLORS, `state.<ÉTAT>.bg`…, font, notes) — action du tuteur journalisée |
+| `.\AIgg.cmd appearance reset` | Réinitialiser l'apparence (journalisé `APPEARANCE_RESET`) |
+| `.\AIgg.cmd appearance suggest` / `apply` | Proposition → application contrôlée |
+| `.\AIgg.cmd appearance drop` | Abandonner la proposition |
+| `.\AIgg.cmd appearance avatar [état]` | Régénérer l'avatar pour un état donné |
 | `.\AIgg.cmd email status` | Config SMTP + outbox (outil `email`) |
 | `.\AIgg.cmd email send --to=<dest> --subject=<s> --body=<b> [--host=.. --port=..]` | Envoyer un e-mail (via le contrat, outil `email`) — nécessite `authorize email` + `install email` |
 | `.\AIgg.cmd email log` | Journal `outbox/` (SENT / FAILED) |

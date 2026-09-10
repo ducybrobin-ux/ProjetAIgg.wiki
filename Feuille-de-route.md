@@ -38,8 +38,12 @@ jamais déclarée terminée sans test réel (PASS).
 
 - [x] **P2 — Connecteur Gmail** (moteur de l'API v1, scopes minimaux, secrets
       dans le coffre) — **fait en v0.3.2** ; OAuth2 réel en attente des
-      identifiants Google du tuteur. Prochain : Drive / Docs / Sheets
-      (mêmes règles : scopes minimaux, identifiants dans le coffre `vault`).
+      identifiants Google du tuteur.
+- [x] **P2 — Apparence avancée (APP)** — **fait en v0.3.3** : états visuels
+      complets (`STATE_COLORS` pour les 8 états), avatar vivant (variantes par
+      état + anneau de couleur), CLI `appearance`, console web enrichie.
+- [ ] **P2 — Connecteur Drive / Docs / Sheets** (suite CONN) : mêmes règles
+      (scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,
       PHASE 4) — envoi SMTP déjà livré en v0.3.0.
 - [ ] **P4 — IA externe** comme outil facultatif, jamais le cerveau (EXT_AI).

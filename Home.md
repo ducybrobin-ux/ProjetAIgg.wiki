@@ -10,9 +10,9 @@ Il est indépendant de toute IA externe obligatoire : **Node.js natif uniquement
 
 ## État actuel
 
-- Version : **0.3.2** · suite de tests : **134 PASS / 0 FAIL** (le 2026-09-07).
+- Version : **0.3.3** · suite de tests : **142 PASS / 0 FAIL** (le 2026-09-07).
 - Dépôt public : https://github.com/ducybrobin-ux/ProjetAIgg
-- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check), v0.2.1 (import BOM + retrait dossier privé), v0.2.2 (installation portable), v0.3.0 (envoi e-mail SMTP natif), v0.3.1 (coffre-fort local chiffré), v0.3.2 (connecteur Gmail à scopes minimaux).
+- Releases : v0.1.0 (socle), v0.1.1 (bibliothèques), v0.1.2 (naissance réparée), v0.1.3 (carnet révocable), v0.2.0 (recherche N2 + sens réels + docs-check), v0.2.1 (import BOM + retrait dossier privé), v0.2.2 (installation portable), v0.3.0 (envoi e-mail SMTP natif), v0.3.1 (coffre-fort local chiffré), v0.3.2 (connecteur Gmail à scopes minimaux), v0.3.3 (apparence avancée : états visuels + avatar vivant).
 
 Voir [[État-du-projet]].
 
@@ -30,6 +30,7 @@ Voir [[État-du-projet]].
 - **Conversation honnête** : « Je ne sais pas encore faire cela. » + cycle d'apprentissage « apprends que X → confirmation ».
 - **Besoins** : AIgg peut demander de l'aide au tuteur (visible dans la console).
 - **Apparence** : proposition → validation → application → journalisation ; le HTML est le corps visible.
+- **Apparence avancée** : états visuels complets (8 couleurs d'état `STATE_COLORS` contrôlées par le tuteur) et **avatar vivant** (variantes par état : yeux, bouche, anneau de couleur d'état) ; CLI `appearance`.
 - **Outils** : `web` (lecture + recherche), `notebook` (carnet de laboratoire), `avatar` (SVG déterministe, sans secret), `email` (envoi SMTP natif, outbox tracé).
 - **Coffre-fort local (`vault`)** : secrets (tokens OAuth, mots de passe) chiffrés en AES-256-GCM + scrypt, `vault/` hors Git, mot de passe jamais stocké.
 - **Connecteur Gmail (`gmail`)** : API Gmail v1 à scopes minimaux, token + scopes dans le coffre, envoi tracé, bloqué par défaut.
