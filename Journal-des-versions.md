@@ -24,7 +24,10 @@ Format : `[version] date — type : description`.
   `apparence_state_color`, `apparence_merge_retrocompat`, `apparence_reset`,
   `apparence_reset_journalise`, `avatar_etats_variantes`, `avatar_data_state`,
   `avatar_anneau_couleur`).
-- Re-migration portable : **G: à remonter** en v0.3.3 (étape suivante).
+- Re-migration portable : **G: en pause** (décision tuteur 2026-09-10) — plus
+  aucune re-migration vers G: tant qu'AIgg n'est pas pleinement fonctionnel
+  (communication réelle avec le tuteur + apprentissage continu). L'installation
+  portable reste figée en v0.3.2.
 
 ## v0.3.2 — 2026-09-07 — connecteur Gmail (P2, scopes minimaux)
 

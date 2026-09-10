@@ -20,6 +20,11 @@ jamais déclarée terminée sans test réel (PASS).
 - [x] **Re-migrer l'installation portable en v0.3.2** (connecteur Gmail) :
       le 2026-09-07 — migration ok (593 fichiers, AIgg_ID
       `4b2d9d01-…-b316fd6` conservé), suite **134 PASS / 0 FAIL** sur place.
+- [ ] **Pause migration G:** (décision tuteur 2026-09-10) : **plus aucune
+      re-migration vers G:** tant qu'AIgg n'est pas **pleinement fonctionnel** —
+      communication réelle avec le tuteur + apprentissage continu réels.
+      L'installation portable G: reste figée en v0.3.2 tant que la condition
+      n'est pas remplie.
 
 ## Améliorations techniques courtes
 
