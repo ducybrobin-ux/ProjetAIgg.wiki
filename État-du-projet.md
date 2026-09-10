@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.3 · Suite de tests : **142 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.4 · Suite de tests : **160 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -118,6 +118,20 @@ Dernière mise à jour : 2026-09-07 · CORE_VERSION 0.3.3 · Suite de tests : **
 | Badge coloré par état + 8 sélecteurs d'état dans la console web | IMPLEMENTED | web/public (app.js, index.html, style.css) |
 | Avatar régénéré après sleep/wake (web) | IMPLEMENTED | src/server.js (/api/sleep, /api/wake) |
 | Sûreté : `appearance set` commandé par le tuteur, jamais par AIgg | IMPLEMENTED | journalisation `APPEARANCE_SET_BY_TUTOR` + docs Sécurité |
+
+## Communication proactive (P1-COM) — première phase (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Conversation persistée (`core/conversation.ndjson`, append/history/clear) | IMPLEMENTED | `conversation_persiste`, `conversation_fichier` |
+| Historique rechargé par le serveur (source de vérité, réponse AI écrite après parole tuteur) | IMPLEMENTED | `conversation_histoire`, `conversation_reponse_persistee` |
+| Questions ouvertes au tuteur : « je me demande si X » → besoin `QUESTION` + état `WAITING` | IMPLEMENTED | `etat_waiting_question`, `question_need_creee` |
+| Réponse du tuteur → mémorisée + besoin `FULFILLED` + retour `AWAKE` | IMPLEMENTED | `question_reponse`, `question_need_acheve`, `question_reponse_memorisee` |
+| Proactivité honnête : digest au réveil UNIQUEMENT si des demandes attendent | IMPLEMENTED | `proactif_silence_sans_attente`, `proactif_digest_attente`, `proactif_digest_persiste` |
+| État `LEARNING` réel (transition journalisée), confirmation → `AWAKE` | IMPLEMENTED | `etat_learning_prop`, `etat_waiting_confirmation`, `apprentissage_valide_etat_awake` |
+| CLI `talk` / `messages [answer]` / `wake` → digest | IMPLEMENTED | `AIgg.cmd talk/messages` (testé) + aide FR |
+| Badge clignotant + réponse in situ dans l'onglet Demandes (web) | IMPLEMENTED | web/public (app.js, index.html, style.css) |
+| Apprentissage continu (relecture mémoire au réveil, boucle journal→mémoire) | PLANNED | v0.3.5 |
 
 ## PARTIAL (existe, mais limité / à renforcer)
 

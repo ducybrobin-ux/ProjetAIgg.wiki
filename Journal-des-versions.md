@@ -2,6 +2,36 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.4 — 2026-09-10 — communication proactive (P1-COM)
+
+- **Conversation persistée** : module `src/conversation.js` (append/history/
+  clear), historique `core/conversation.ndjson` — le fil est conservé entre
+  les sessions et rechargé à chaque visite (source de vérité serveur) ; la
+  réponse d'AIgg est écrite après la parole du tuteur.
+- **Questions ouvertes au tuteur** : « je me demande si X » crée un besoin
+  `QUESTION`, passe l'état à `WAITING` ; le tuteur répond dans l'onglet
+  Demandes (console web) ou via `messages answer <id> <rép>` (CLI) → réponse
+  mémorisée, besoin `FULFILLED`, retour `AWAKE`.
+- **Proactivité honnête** : au réveil (`wake`), AIgg n'adresse un message QUE
+  si des besoins QUESTION/CONFIRMATION sont réellement en attente
+  (`proactiveDigest`) — sinon silence, aucune illusion.
+- **État WAITING réel** : déclenché par les besoins ouverts, retour automatique
+  à `AWAKE` quand tous sont résolus ; `LEARNING` confirmé par le tuteur → `AWAKE`.
+- **Console web** : fil reconstruit depuis le serveur (conversation persistée
+  affichée au chargement), badge rouge clignotant sur l'onglet Demandes quand
+  des questions attendent, champ de réponse in situ pour chaque demande.
+- **CLI** : nouvelles commandes `talk <texte>` (conversation one-shot persistée),
+  `messages [answer <id> <rép>]` (liste et réponse aux demandes du tuteur) ;
+  `wake` déclenche le digest.
+- Suite complète : **160 PASS / 0 FAIL** (18 nouveaux, autonettoyants :
+  `conversation_persiste`, `conversation_histoire`, `conversation_reponse_persistee`,
+  `conversation_fichier`, `etat_waiting_question`, `question_need_creee`,
+  `question_reponse`, `question_need_acheve`, `question_reponse_memorisee`,
+  `etat_awake_apres_reponse`, `question_reponse_tracee`, `proactif_silence_sans_attente`,
+  `proactif_digest_attente`, `proactif_digest_persiste`, `etat_learning_prop`,
+  `etat_waiting_confirmation`, `apprentissage_valide_etat_awake`,
+  `apprentissage_memorise`).
+
 ## v0.3.3 — 2026-09-07 — apparence avancée (P2-APP)
 
 - **États visuels complets** : `STATE_COLORS` — 8 couleurs d'état

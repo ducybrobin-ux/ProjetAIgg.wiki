@@ -47,6 +47,11 @@ jamais déclarée terminée sans test réel (PASS).
 - [x] **P2 — Apparence avancée (APP)** — **fait en v0.3.3** : états visuels
       complets (`STATE_COLORS` pour les 8 états), avatar vivant (variantes par
       état + anneau de couleur), CLI `appearance`, console web enrichie.
+- [ ] **P1 — Communication proactive (COM)** — **première phase faite en v0.3.4** :
+      conversation persistée, questions ouvertes au tuteur (état `WAITING` réel),
+      proactivité honnête au réveil (digest). **Apprentissage continu en
+      v0.3.5** : relecture de la mémoire au réveil, révision des acquis, boucle
+      journal→mémoire (état `LEARNING` réel, planification INFORMATION).
 - [ ] **P2 — Connecteur Drive / Docs / Sheets** (suite CONN) : mêmes règles
       (scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,

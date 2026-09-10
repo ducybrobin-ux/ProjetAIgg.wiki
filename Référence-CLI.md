@@ -13,7 +13,7 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (142 vérifications en v0.3.3) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (160 vérifications en v0.3.4) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
@@ -22,6 +22,8 @@ la politique est `Restricted`).
 |---|---|
 | `.\AIgg.cmd learn` | Apprentissage guidé (« apprends que X → confirmation ») |
 | `.\AIgg.cmd needs` | Liste des demandes d'AIgg (besoins) |
+| `.\AIgg.cmd talk <texte>` | Conversation one-shot persistée |
+| `.\AIgg.cmd messages [answer <id> <rép>]` | Liste des demandes en attente / répondre au tuteur |
 
 ## Outils — flux d'acquisition
 
