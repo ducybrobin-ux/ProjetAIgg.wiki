@@ -287,3 +287,11 @@ Format : `[version] date — type : description`.
 - Jamais cerveau : réponse marquée source EXTERNAL_IA, avertissement « à vérifier », jamais mémorisée automatiquement ; capacité CONSULTATION.
 - Moindre privilège : bloqué par défaut (authorize ia + install ia) ; clé d'API dans le coffre local (vault put ia.api_key), base d'API dans tools/ia/config.json (hors Git) ; sans clé → refus explicite sans réseau.
 - Tests : 195 PASS / 0 FAIL (manifeste outil-pas-cerveau, endpoint /v1/chat/completions simulé localement avec Bearer vérifié, refus sans clé).
+
+## v0.3.11 — 2026-09-11
+**Amélioration : EXTAI — multi-fournisseurs et traçabilité outbox (outil ia)**
+- Multi-fournisseurs : tools/ia/providers.json (hors Git) ajoute des endpoints chat completions (openai par défaut ; ollama local, openrouter, mistral…) ; ia ask --provider=<nom> ; ia status liste fournisseurs/modèles/couverture des clés.
+- Clé par fournisseur : vault put ia.api_key.<provider>, sinon clé commune ia.api_key. Aucune clé dans Git, aide, journal, mémoire ni outbox/.
+- Traçabilité : chaque demande tracée dans outbox/ (ID, date, fournisseur, modèle, prompt, statut SENT/FAILED, réponse bornée, usage) ; CLI ia log ; API /api/ia/log.
+- Sûreté : fournisseur inconnu ou clé absente → refus explicite sans réseau ; toujours source EXTERNAL_IA, jamais mémorisée automatiquement.
+- Tests : 198 PASS / 0 FAIL (ia_outbox_tracee, ia_provider_inconnu_refus, ia_log_sans_cle).
