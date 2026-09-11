@@ -296,6 +296,14 @@ Format : `[version] date — type : description`.
 - Sûreté : fournisseur inconnu ou clé absente → refus explicite sans réseau ; toujours source EXTERNAL_IA, jamais mémorisée automatiquement.
 - Tests : 198 PASS / 0 FAIL (ia_outbox_tracee, ia_provider_inconnu_refus, ia_log_sans_cle).
 
+## v0.3.13 — 2026-09-11
+**Ajout : les Habitations (niveaux d'espace) et la Santé du système (§18)**
+- Habitations : le quota alloué par le tuteur nomme l'habitation d'AIgg (src/berceau.js) — Graine 100 Mo, Berceau 1 Go, Studio 2 Go, Appartement 5 Go, Maison 10 Go, Atelier 20 Go, Laboratoire 50 Go, Centre 100 Go, Écosystème 250 Go et plus. CLI : AIgg.cmd berceau level ; réponse en conversation (« où habites-tu ? ») → habitations réelle (intent LEVEL).
+- Honnêteté absolue : l'équipement listé à chaque niveau est le PLAN du tuteur, jamais annoncé comme acquis (seuls les outils réellement installés le sont) ; plus d'espace ≠ plus intelligent.
+- Santé du système : module src/health.js — introspection consolidée réellement mesurée (les 14 points du plan) : état, nom du niveau, espace total/utilisé/libre, bibliothèques présentes, outils présents, compétences acquises/en cours/bloquées, permissions actives, sens disponibles, tâches, erreurs récentes, sauvegardes.
+- Accès : CLI health ; API /api/health + champ health dans /api/state ; console web — onglet « Santé » avec carte Habitation et les 14 points.
+- Tests : 218 PASS / 0 FAIL (11 nouveaux autonettoyants §29 habitation_* + §30 sante_*).
+
 ## v0.3.12 — 2026-09-11
 **Ajout : le Berceau — AIgg se connaît en taille et en espace, quota alloué par le tuteur**
 - Module src/berceau.js : mesure réelle de soi (poids + fichiers des données vivantes ; exclusions : backups/ = archives de protection, node_modules/, .git/).

@@ -13,8 +13,9 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd berceau [set <taille>|check]` | Quota d'espace (1 Go par défaut) : statut, `set` change l'allocation (ex. 2G), `check` mesure et demande si à l'étroit (v0.3.12) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (207 vérifications en v0.3.12) |
+| `.\AIgg.cmd berceau [set <taille>|check|level]` | Quota d'espace (1 Go par défaut) : statut, `set` change l'allocation (ex. 2G), `check` mesure et demande si à l'étroit, `level` nomme l'habitation selon le quota (v0.3.12, `level` en v0.3.13) |
+| `.\AIgg.cmd health` | Santé du système : les 14 points du plan (état, niveau, espace, bibliothèques, outils, compétences, permissions, sens, tâches, erreurs récentes, sauvegardes) — v0.3.13 |
+| `.\AIgg.cmd tests` | Auto-diagnostics (218 vérifications en v0.3.13) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
