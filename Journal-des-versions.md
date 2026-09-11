@@ -268,3 +268,8 @@ Format : `[version] date — type : description`.
 
 - Structure du socle, modules de base, tests 37 PASS. Historique remplacé par
   un audit propre (aucune valeur perdue).
+## v0.3.8 — 2026-09-11
+**Ajout : la culture des arts (preset art, esprit ARTE)**
+- 27 connaissances vérifiées d'histoire de l'art européen : gothique, chapelle Sixtine et Cène (Michel-Ange, Vinci), clair-obscur et baroque (Caravage, Rembrandt, Bernin), Siècle d'or néerlandais (Ronde de nuit, Jeune Fille à la perle), Velázquez et le Prado, romantisme (Géricault, Delacroix), Manet, van Gogh, cubisme (Picasso, Braque), Guernica, surréalisme (Dalí, Magritte), abstraction (Kandinsky), Bauhaus, ready-made (Duchamp), photographie, art nouveau, grands musées (Louvre, Orsay, Prado, Offices, Rijksmuseum).
+- CLI : AIgg.cmd learn art (idempotent). La relecture mémoire distingue les proches doublons (« qui a peint / où est la Joconde »).
+- Tests : 186 PASS / 0 FAIL (6 nouveaux autonettoyants, section 26).
