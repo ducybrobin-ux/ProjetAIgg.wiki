@@ -280,3 +280,10 @@ Format : `[version] date — type : description`.
 - Cohabitation fine des presets : peinture vs capitale ; relectures croisées testées ; hors sujet → UNKNOWN.
 - CLI : AIgg.cmd learn geo (idempotent).
 - Tests : 192 PASS / 0 FAIL (6 nouveaux autonettoyants, section 27).
+
+## v0.3.10 — 2026-09-11
+**Ajout : l'IA externe comme OUTIL, jamais comme cerveau (1er pas EXTAI)**
+- Outil ia (tools/ia) : connecteur IA externe compatible chat completions (ex. OpenAI), 100 % natif. CLI ia status|ask ; routes web /api/ia/status et /api/ia/ask.
+- Jamais cerveau : réponse marquée source EXTERNAL_IA, avertissement « à vérifier », jamais mémorisée automatiquement ; capacité CONSULTATION.
+- Moindre privilège : bloqué par défaut (authorize ia + install ia) ; clé d'API dans le coffre local (vault put ia.api_key), base d'API dans tools/ia/config.json (hors Git) ; sans clé → refus explicite sans réseau.
+- Tests : 195 PASS / 0 FAIL (manifeste outil-pas-cerveau, endpoint /v1/chat/completions simulé localement avec Bearer vérifié, refus sans clé).
