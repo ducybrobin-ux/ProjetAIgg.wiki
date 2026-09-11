@@ -55,9 +55,10 @@ jamais déclarée terminée sans test réel (PASS).
       **Apprentissage continu fait en v0.3.6** : relecture de la mémoire au réveil,
       révision des acquis (`review`, marques `LAST_REVIEW`, besoins de révision),
       boucle journal→mémoire (reconstitution idempotente, suppressions
-      respectées). **Prochaines pistes COM (v0.3.7)** : consolidation automatique
-      des acquis (statut/confiance évolutifs), révisions planifiées, partage réel
-      avec le tuteur (lettre d'apprentissage).
+      respectées). **Preset culture fait en v0.3.7** : AIgg a la culture du
+      tuteur (`learn culture` — 27 connaissances vérifiées inspirées d'ARTE).
+      Prochaines pistes : autres presets (géopolitique type « Le Dessous des
+      Cartes », histoire de l'art) — à discuter avec le tuteur.
 - [ ] **P2 — Connecteur Drive / Docs / Sheets** (suite CONN) : mêmes règles
       (scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,

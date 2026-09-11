@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.6 · Suite de tests : **174 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-11 · CORE_VERSION 0.3.7 · Suite de tests : **180 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -160,6 +160,20 @@ Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.6 · Suite de tests : **
 | Suppressions explicites du tuteur jamais reconstituées (`MEMORY_DELETE`) | IMPLEMENTED | `continu_boucle_ignore_supprime` |
 | CLI `review` (propose/apply/`--days`/`--plan`/`--replay`) | IMPLEMENTED | `AIgg.cmd review` (testé réellement) |
 | Sûreté : jamais d'invention, capacités/outils/permissions intouchés | IMPLEMENTED | code + suite 174 PASS / 0 FAIL |
+
+## Culture du tuteur (ARTE) — preset culture — v0.3.7 (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Preset `culture` présent dans `listPresets` | IMPLEMENTED | `culture_preset_liste` |
+| Chargement idempotent (0 doublon, rechargement sûr) | IMPLEMENTED | `culture_idempotent` |
+| 27 connaissances vérifiées chargées (CULT : ARTE, Europe, art, cinéma, idées, sciences) | IMPLEMENTED | `culture_preset_load` (total=27) |
+| Relecture mémoire en conversation : ARTE | IMPLEMENTED | `culture_recall_arte` (KNOWLEDGE_RECALL) |
+| Relecture mémoire en conversation : œuvre (Joconde) | IMPLEMENTED | `culture_recall_oeuvre` (réponse depuis mémoire) |
+| Honnêteté : question hors culture → UNKNOWN (aucune invention) | IMPLEMENTED | `culture_honnete` |
+| Mots-outils interrogatifs enrichis (`quel`/`quelle`/`combien`…) | IMPLEMENTED | relecture « Critique de la raison pure » répond (manuel) |
+| CLI `learn culture` | IMPLEMENTED | `AIgg.cmd learn culture` (testé réellement, idempotent) |
+| Autonomie : entrées culture réelles préservées par les tests | IMPLEMENTED | `preExisting` snapshot/restore |
 
 ## PARTIAL (existe, mais limité / à renforcer)
 

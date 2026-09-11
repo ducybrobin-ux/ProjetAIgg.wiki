@@ -2,6 +2,28 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.7 — 2026-09-11 — la culture du tuteur (preset `culture`, inspiré d'ARTE)
+
+- **Preset `culture` — 27 connaissances vérifiées** dans l'esprit de la ligne
+  éditoriale d'ARTE (« la plateforme culturelle européenne ») :
+  - **ARTE** : création 1991, premières émissions 30 mai 1992, siège de
+    Strasbourg, précurseur « La Sept », Le Dessous des Cartes, Karambolage,
+    28 minutes, Tracks ;
+  - **Europe** : Charlemagne (800), traité de l'Élysée (1963), traité de Rome
+    (1957), Strasbourg ;
+  - **Art & cinéma** : Renaissance, Joconde, impressionnisme, Nouvelle Vague,
+    Festival de Cannes, documentaire ;
+  - **Idées & sciences** : Descartes, Kant, Lumières, Einstein, Galilée,
+    Copernic, Gutenberg, hymne européen (Ode à la joie).
+- **Relecture enrichie** : mots-outils interrogatifs ajoutés (`quel`, `quelle`,
+  `quels`, `quelles`, `combien`, `ce`) — les questions « quel… ? » répondent
+  plus justement depuis la mémoire, toujours sans invention (sinon UNKNOWN).
+- **CLI** : `AIgg.cmd learn culture` (idempotent comme Python).
+- Suite complète : **180 PASS / 0 FAIL** (6 nouveaux autonettoyants :
+  `culture_preset_liste`, `culture_preset_load`, `culture_recall_arte`,
+  `culture_recall_oeuvre`, `culture_idempotent`, `culture_honnete` — les
+  entrées culture pré-existantes du tuteur sont préservées).
+
 ## v0.3.6 — 2026-09-10 — apprentissage continu (P1-COM, 2e phase)
 
 - **Module `src/review.js`** — trois mécanismes, uniquement sur données réelles
