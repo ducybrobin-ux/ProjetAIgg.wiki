@@ -295,3 +295,12 @@ Format : `[version] date — type : description`.
 - Traçabilité : chaque demande tracée dans outbox/ (ID, date, fournisseur, modèle, prompt, statut SENT/FAILED, réponse bornée, usage) ; CLI ia log ; API /api/ia/log.
 - Sûreté : fournisseur inconnu ou clé absente → refus explicite sans réseau ; toujours source EXTERNAL_IA, jamais mémorisée automatiquement.
 - Tests : 198 PASS / 0 FAIL (ia_outbox_tracee, ia_provider_inconnu_refus, ia_log_sans_cle).
+
+## v0.3.12 — 2026-09-11
+**Ajout : le Berceau — AIgg se connaît en taille et en espace, quota alloué par le tuteur**
+- Module src/berceau.js : mesure réelle de soi (poids + fichiers des données vivantes ; exclusions : backups/ = archives de protection, node_modules/, .git/).
+- Quota « Berceau » : 1 Go par défaut, persisté dans core/berceau.json (privé). Le tuteur décide toujours : AIgg.cmd berceau set <taille> (ex. 2G, 1500M, 1,5Go) ou AIgg.cmd migrate <dest> (core/berceau.json suit la migration).
+- Sonde d'espace libre réelle du disque (fs.statfs, natif) ; indisponible → « inconnu » honnête, jamais un chiffre inventé.
+- Seuil tight (≥ 85 % du quota, ou disque trop plein) → besoin AGRANDIR unique « Je suis à l'étroit… peux-tu agrandir mon berceau ou me migrer ? », journalisé BERCEAU_TIGHT, rappelé proactivement au réveil comme une question. Jamais d'action automatique.
+- Conversation : « quelle est ta taille ? / ton berceau ? / combien pèses-tu ? » → réponse réelle (intent TAILLE) ; API /api/berceau + champ berceau dans /api/state.
+- Tests : 207 PASS / 0 FAIL (9 nouveaux autonettoyants §28 : berceau_mesure, berceau_human, berceau_alloc_defaut, berceau_parse_taille, berceau_statut, berceau_libre, berceau_demande_unique, berceau_conversation, berceau_proactif).

@@ -13,7 +13,8 @@ la politique est `Restricted`).
 | `.\AIgg.cmd wake` / `sleep` | Veille / réveil |
 | `.\AIgg.cmd backup` | Sauvegarde avec manifeste dans `backups/` |
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
-| `.\AIgg.cmd tests` | Auto-diagnostics (160 vérifications en v0.3.4) |
+| `.\AIgg.cmd berceau [set <taille>|check]` | Quota d'espace (1 Go par défaut) : statut, `set` change l'allocation (ex. 2G), `check` mesure et demande si à l'étroit (v0.3.12) |
+| `.\AIgg.cmd tests` | Auto-diagnostics (207 vérifications en v0.3.12) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire
