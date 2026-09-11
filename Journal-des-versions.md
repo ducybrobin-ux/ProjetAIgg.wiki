@@ -296,6 +296,14 @@ Format : `[version] date — type : description`.
 - Sûreté : fournisseur inconnu ou clé absente → refus explicite sans réseau ; toujours source EXTERNAL_IA, jamais mémorisée automatiquement.
 - Tests : 198 PASS / 0 FAIL (ia_outbox_tracee, ia_provider_inconnu_refus, ia_log_sans_cle).
 
+## v0.3.14 — 2026-09-11
+**Clarification : les seuils d'habitation sont PRÉDICTIFS, jamais une obligation**
+- Principe §1 clarifié : franchir (ou approcher) le seuil d'une habitation ne force PAS AIgg à déménager. Les seuils (Graine 100 Mo → Écosystème 250 Go+) indiquent seulement quand un quota plus grand devient pertinent.
+- AIgg reste et continue : tant qu'il a encore de l'espace disponible dans son quota, il continue d'acquérir badges, compétences et outils, quelle que soit sa proximité du seuil suivant. Le niveau n'est nommé que par le quota réellement alloué par le tuteur.
+- Seul déclencheur : le déménagement n'est jamais automatique — soit le tuteur réalloue un quota plus grand (berceau set), soit AIgg devient à l'étroit (≥ 85 %) et DEMANDE (AGRANDIR).
+- Textes alignés : réponse de conversation (LEVEL), statusText(), AIgg.cmd berceau level (champ predictif explicite), aide berceau.
+- Tests : 220 PASS / 0 FAIL (2 nouveaux autonettoyants §29 : habitation_predictif_non_obligatoire, habitation_predictif_message).
+
 ## v0.3.13 — 2026-09-11
 **Ajout : les Habitations (niveaux d'espace) et la Santé du système (§18)**
 - Habitations : le quota alloué par le tuteur nomme l'habitation d'AIgg (src/berceau.js) — Graine 100 Mo, Berceau 1 Go, Studio 2 Go, Appartement 5 Go, Maison 10 Go, Atelier 20 Go, Laboratoire 50 Go, Centre 100 Go, Écosystème 250 Go et plus. CLI : AIgg.cmd berceau level ; réponse en conversation (« où habites-tu ? ») → habitations réelle (intent LEVEL).
