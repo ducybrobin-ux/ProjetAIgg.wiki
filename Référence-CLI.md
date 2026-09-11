@@ -22,6 +22,7 @@ la politique est `Restricted`).
 |---|---|
 | `.\AIgg.cmd learn` | Apprentissage guidé (« apprends que X → confirmation ») |
 | `.\AIgg.cmd learn python` | Charge le preset de connaissances Python (27 connaissances, idempotent) |
+| `.\AIgg.cmd review` | Révision des acquis — sec (`propose`) ; `review apply [--days=N] [--plan]` applique (+ demande `PLANIFICATION`) ; `review --replay` = boucle journal→mémoire |
 | `.\AIgg.cmd needs` | Liste des demandes d'AIgg (besoins) |
 | `.\AIgg.cmd talk <texte>` | Conversation one-shot persistée |
 | `.\AIgg.cmd messages [answer <id> <rép>]` | Liste des demandes en attente / répondre au tuteur |

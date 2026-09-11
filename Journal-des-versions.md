@@ -2,6 +2,32 @@
 
 Format : `[version] date — type : description`.
 
+## v0.3.6 — 2026-09-10 — apprentissage continu (P1-COM, 2e phase)
+
+- **Module `src/review.js`** — trois mécanismes, uniquement sur données réelles
+  (mémoire + journal), aucune invention :
+  - **Relecture de la mémoire au réveil** (`relireMemoire`) : à chaque réveil
+    (CLI `wake` et `/api/wake`), AIgg re-parcourt ses 4 familles et dresse un
+    bilan réel (total, connaissances, acquises, en attente) — lecture seule.
+  - **Révision des acquis** (`revisionAcquis`) : les connaissances « validées »
+    non relues depuis N jours (7 par défaut) sont marquées
+    (`LAST_REVIEW`, `REVISION_COUNT`) ; CLI `review [propose|apply] [--days=N]` ;
+    `--plan` demande un rendez-vous de révision au tuteur (besoin
+    `PLANIFICATION`, unique tant qu'il est actif). `propose` est sec.
+  - **Boucle journal→mémoire** (`journalToMemory`) : relit le journal et
+    reconstitue en mémoire les acquisitions validées (`LEARN_VALIDATED` /
+    `QUESTION_ANSWERED`) absentes — idempotente et SAUF suppression explicite
+    (`MEMORY_DELETE` respectée) ; la suppression via console web journalise
+    désormais la question pour honorer ce respect.
+- **CLI `wake`** : réveil → relecture de la mémoire + boucle journal→mémoire,
+  puis digest proactif honorable (silence si rien en attente).
+- **Sûreté** : révision et reconstitution ne modifient jamais une capacité, un
+  outil ou une permission ; la boucle ne touche que les connaissances.
+- Suite complète : **174 PASS / 0 FAIL** (7 nouveaux autonettoyants :
+  `continu_relire`, `continu_revision_propose`, `continu_revision_apply`,
+  `continu_revision_idempotente`, `continu_planification`,
+  `continu_boucle_restaure`, `continu_boucle_ignore_supprime`).
+
 ## v0.3.5 — 2026-09-10 — presets de connaissances (AIgg connaît déjà Python)
 
 - **Presets de connaissances** : module `src/presets.js` — `listPresets()`,

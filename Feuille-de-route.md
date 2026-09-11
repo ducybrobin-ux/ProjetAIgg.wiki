@@ -52,9 +52,12 @@ jamais déclarée terminée sans test réel (PASS).
       proactivité honnête au réveil (digest). **Presets de connaissances faits en
       v0.3.5** : AIgg connaît déjà Python (`learn python`, 27 connaissances),
       la conversation relit sa mémoire (réponse depuis les acquis, sans invention).
-      **Apprentissage continu en v0.3.6** : relecture de la mémoire au réveil,
-      révision des acquis, boucle journal→mémoire (état `LEARNING` réel,
-      planification INFORMATION).
+      **Apprentissage continu fait en v0.3.6** : relecture de la mémoire au réveil,
+      révision des acquis (`review`, marques `LAST_REVIEW`, besoins de révision),
+      boucle journal→mémoire (reconstitution idempotente, suppressions
+      respectées). **Prochaines pistes COM (v0.3.7)** : consolidation automatique
+      des acquis (statut/confiance évolutifs), révisions planifiées, partage réel
+      avec le tuteur (lettre d'apprentissage).
 - [ ] **P2 — Connecteur Drive / Docs / Sheets** (suite CONN) : mêmes règles
       (scopes minimaux, identifiants dans le coffre `vault`).
 - [ ] **P3 — E-mail réception** : lecture Gmail via le connecteur (MAIL,

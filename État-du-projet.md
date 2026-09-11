@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.5 · Suite de tests : **167 PASS / 0 FAIL**.
+Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.6 · Suite de tests : **174 PASS / 0 FAIL**.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -131,7 +131,7 @@ Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.5 · Suite de tests : **
 | État `LEARNING` réel (transition journalisée), confirmation → `AWAKE` | IMPLEMENTED | `etat_learning_prop`, `etat_waiting_confirmation`, `apprentissage_valide_etat_awake` |
 | CLI `talk` / `messages [answer]` / `wake` → digest | IMPLEMENTED | `AIgg.cmd talk/messages` (testé) + aide FR |
 | Badge clignotant + réponse in situ dans l'onglet Demandes (web) | IMPLEMENTED | web/public (app.js, index.html, style.css) |
-| Apprentissage continu (relecture mémoire au réveil, boucle journal→mémoire) | PLANNED | v0.3.6 |
+| Apprentissage continu (relecture mémoire au réveil, boucle journal→mémoire) | IMPLEMENTED | v0.3.6 (voir section dessous) |
 
 ## Presets de connaissances — AIgg connaît déjà Python (v0.3.5, testé réellement)
 
@@ -146,6 +146,20 @@ Dernière mise à jour : 2026-09-10 · CORE_VERSION 0.3.5 · Suite de tests : **
 | Relecture mémoire par la conversation (`KNOWLEDGE_RECALL`) | IMPLEMENTED | réponse réelle : « quel type de null en python ? » → depuis mémoire (testé tuteur) |
 | Sûreté : preset = connaissances seulement (jamais une capacité ni un outil) | IMPLEMENTED | source `PRESET`, données hors Git |
 | Tests autonettoyants préservant les connaissances pré-existantes | IMPLEMENTED | suite v0.3.5 complète, 167 PASS / 0 FAIL |
+
+## Apprentissage continu (P1-COM, 2e phase) — v0.3.6 (testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| Module `review.js` (relecture, révision, boucle journal→mémoire) | IMPLEMENTED | `continu_relire`, `continu_revision_*`, `continu_boucle_*` |
+| Relecture de la mémoire au réveil (CLI `wake` + `/api/wake`) | IMPLEMENTED | `relireMemoire` (bilan réel, lecture seule) + smoke CLI |
+| Révision des acquis — mode `propose` (sec) / `apply` (`LAST_REVIEW`, `REVISION_COUNT`) | IMPLEMENTED | `continu_revision_propose`, `continu_revision_apply` |
+| Idempotence de la révision (marge par `--days=N`) | IMPLEMENTED | `continu_revision_idempotente` |
+| Demande de révision au tuteur — besoin `PLANIFICATION` unique | IMPLEMENTED | `continu_planification` (1 seul, jamais dupliqué) |
+| Boucle journal→mémoire : reconstitution des acquisitions validées absentes | IMPLEMENTED | `continu_boucle_restaure` (1 puis 0 : idempotent) |
+| Suppressions explicites du tuteur jamais reconstituées (`MEMORY_DELETE`) | IMPLEMENTED | `continu_boucle_ignore_supprime` |
+| CLI `review` (propose/apply/`--days`/`--plan`/`--replay`) | IMPLEMENTED | `AIgg.cmd review` (testé réellement) |
+| Sûreté : jamais d'invention, capacités/outils/permissions intouchés | IMPLEMENTED | code + suite 174 PASS / 0 FAIL |
 
 ## PARTIAL (existe, mais limité / à renforcer)
 
