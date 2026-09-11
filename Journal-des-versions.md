@@ -273,3 +273,10 @@ Format : `[version] date — type : description`.
 - 27 connaissances vérifiées d'histoire de l'art européen : gothique, chapelle Sixtine et Cène (Michel-Ange, Vinci), clair-obscur et baroque (Caravage, Rembrandt, Bernin), Siècle d'or néerlandais (Ronde de nuit, Jeune Fille à la perle), Velázquez et le Prado, romantisme (Géricault, Delacroix), Manet, van Gogh, cubisme (Picasso, Braque), Guernica, surréalisme (Dalí, Magritte), abstraction (Kandinsky), Bauhaus, ready-made (Duchamp), photographie, art nouveau, grands musées (Louvre, Orsay, Prado, Offices, Rijksmuseum).
 - CLI : AIgg.cmd learn art (idempotent). La relecture mémoire distingue les proches doublons (« qui a peint / où est la Joconde »).
 - Tests : 186 PASS / 0 FAIL (6 nouveaux autonettoyants, section 26).
+
+## v0.3.9 — 2026-09-11
+**Ajout : la géopolitique par les cartes (preset geo, esprit Le Dessous des Cartes)**
+- 27 faits vérifiés de géographie/géopolitique : plus grand pays (Russie), pays le plus peuplé (Inde), ONU et Conseil de sécurité (P5), UE (27), OTAN (32), G20, canal de Suez, détroit de Malacca, Corne de l'Afrique, capitales pièges (Canberra, Brasília, Ottawa, Ankara, Berne, Moscou, Wellington), Everest, mer Morte, plus grand désert (Antarctique), plus longue frontière (Canada-États-Unis), Brexit, Nigeria, Groenland, Route de la soie, menace océanique sur les petits États insulaires — faits objectifs sans parti pris.
+- Cohabitation fine des presets : peinture vs capitale ; relectures croisées testées ; hors sujet → UNKNOWN.
+- CLI : AIgg.cmd learn geo (idempotent).
+- Tests : 192 PASS / 0 FAIL (6 nouveaux autonettoyants, section 27).
