@@ -2,6 +2,36 @@
 
 Format : `[version] date — type : description`.
 
+## v0.4.3 — 2026-09-12
+**Ajout : l'Arbre de compétences / badges — branches, niveaux, prérequis, preuves**
+
+- Module `src/badges.js` : l'arbre est du **code** (jamais une 2e base) ;
+  source d'état privée **`competences/badges.ndjson`** (ignorée par Git).
+- **8 branches minimales** du Prompt Maître : SOCLE, INFORMATIQUE,
+  RAISONNEMENT, DÉVELOPPEMENT, RECHERCHE, COMMUNICATION-SENS, SOCIAL,
+  OUTILS — **84 compétences**.
+- **Niveaux 0→6** : inconnu → découverte → compréhension → pratique → autonome
+  sous contrôle → maîtrise → transmettre/construire. **Chaîne** : Connaissance →
+  Exercice → Expérience/Test → Résultat → Validation → Badge → Capacité →
+  Outil → Nouvelles compétences.
+- **Rust structurant sans réécriture** : Rust I → II → III → système/réseau →
+  WebAssembly (prérequis enchaînés).
+- **PRÉREQUIS non contournables** ; **niveau décroissant refusé**.
+- **RÈGLE D'OR** : un badge ne s'obtient **JAMAIS automatiquement** — preuve
+  réelle (`PREUVE`) et validation explicite du tuteur (`PAR`) requises, chaque
+  badge est tracé (TRANSACTIONS) et journalisé (`BADGE_HONORED`,
+  `BADGE_PROPOSED`). **Capacité ≠ permission** : un badge atteste d'une
+  compétence, jamais d'une autorisation.
+- **Propositions d'apprentissage** tracées (`propose`) : pourquoi, ressources,
+  expériences souhaitées.
+- CLI : `AIgg.cmd competences [tree|branches|levels|check|propose|honor|log|status]`
+  + aide FR ; API `GET/POST /api/competences` + champ `competences` dans `/api/state`.
+- Conscience : `Conscience/Competences.json` (`ARBRE_COMPETENCES`, `NIVEAUX`,
+  `CHAINE`, `REGLE`, `BADGES`) et `Moi.json` (`badges_natives`,
+  `competences_en_proposition`, `COMPETENCES_NATIVES`) citent la source native —
+  jamais une 2e base.
+- Tests : **268 PASS / 0 FAIL** (14 nouveaux autonettoyants §34).
+
 ## v0.4.2 — 2026-09-12
 **Ajout : les Intérêts — priorités internes + centres d'intérêt natifs**
 
