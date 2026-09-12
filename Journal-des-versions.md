@@ -2,6 +2,36 @@
 
 Format : `[version] date — type : description`.
 
+## v0.4.4 — 2026-09-12
+**Ajout : le SOCLE de la Descendance / procréation — filiation, consentement et autorisation explicites, héritage jamais automatique**
+
+- Module `src/descendance.js` : le socle est du **code** ; source d'état privée
+  **`descendance/descendances.ndjson`** (ignorée par Git, comme `core/`,
+  `memory/`, `relations/`, `interests/`, `competences/`).
+- **Capacité avancée, jamais une création réelle** : l'état maximal atteignable
+  est `AUTORISÉ` (accord des deux AIgg + autorisation des deux tuteurs).
+  Aucune descendance n'est réellement créée en v0.4.4.
+- **Nouvelle identité, JAMAIS une copie** (`NOUVELLE_IDENTITE_JAMAIS_COPIE`).
+- **Héritage jamais automatique** : `JAMAIS_HERITES` = secrets privés,
+  permissions, accès aux outils ; la liste blanche refuse toute catégorie
+  interdite.
+- **Accord EXPLICITE des DEUX AIgg** (`consent`), dissocié par partie
+  (PROPOSEUR/PARTENAIRE) et tracé ; un partenaire inexistant
+  (`PRÉSENCE: PROVISOIRE`) ne peut pas consentir — aucune création simulée.
+- **Autorisation EXPLICITE des DEUX tuteurs** (`authorize`), subordonnée aux
+  accords AIgg ; **refus** tracé et bloquant ; **archivage réversible**.
+- **Besoins/centres d'intérêt = signal uniquement** (`compat`) : jamais un
+  déclenchement automatique de reproduction.
+- Flux `PROPOSED → CONSENTED → AUTHORIZED` (+ `REFUSED`) ; traçabilité de la
+  filiation (FID, TRANSACTIONS, journal `DESCENDANCE_*`, souvenir mémoire
+  famille `relations`). **Capacité de création NON implémentée**, signalée
+  honnêtement dans `Limites.json`.
+- CLI : `AIgg.cmd descendance [list|propose|consent|authorize|refuse|check|compat|log|rm|restore|status]`
+  + aide FR ; API `GET/POST /api/descendance` + champ `descendance` dans `/api/state`.
+- Conscience : `Conscience/Relations.json` (bloc `DESCENDANCE`), `Moi.json` et
+  `Limites.json` citent la source native — jamais une 2e base.
+- Tests : **282 PASS / 0 FAIL** (14 nouveaux autonettoyants §35).
+
 ## v0.4.3 — 2026-09-12
 **Ajout : l'Arbre de compétences / badges — branches, niveaux, prérequis, preuves**
 
