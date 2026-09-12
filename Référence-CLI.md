@@ -15,7 +15,8 @@ la politique est `Restricted`).
 | `.\AIgg.cmd migrate <dest>` | Copie portable (continuité de l'AIgg_ID) |
 | `.\AIgg.cmd berceau [set <taille>|check|level]` | Quota d'espace (1 Go par défaut) : statut, `set` change l'allocation (ex. 2G), `check` mesure et demande si à l'étroit, `level` nomme l'habitation selon le quota (v0.3.12, `level` en v0.3.13) — les seuils sont prédictifs, jamais une obligation (v0.3.14) |
 | `.\AIgg.cmd health` | Santé du système : les 14 points du plan (état, niveau, espace, bibliothèques, outils, compétences, permissions, sens, tâches, erreurs récentes, sauvegardes) — v0.3.13 |
-| `.\AIgg.cmd tests` | Auto-diagnostics (220 vérifications en v0.3.14) |
+| `.\AIgg.cmd conscience [status\|sync\|moi\|files]` | Couche de synthèse fonctionnelle de soi (v0.4.0) : `sync` (re)génère `AIgg/Conscience/` (19 fichiers, dont `Moi.json`), `moi` affiche la synthèse, `files` liste les sections, défaut = état du dossier. Chaque section cite ses `SOURCES`, jamais une 2e base ; `Conscience/` est privé et ignoré par Git |
+| `.\AIgg.cmd tests` | Auto-diagnostics (230 vérifications en v0.4.0) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire

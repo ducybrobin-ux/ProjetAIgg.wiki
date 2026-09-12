@@ -2,6 +2,36 @@
 
 Format : `[version] date — type : description`.
 
+## v0.4.0 — 2026-09-12
+**Ajout : la couche Conscience — socle + Moi.json (synthèse fonctionnelle de soi)**
+
+- Module `src/conscience.js` : AIgg se **représente** en lisant ses vraies
+  sources (core/identity.json, core/state.json, capabilities, permissions,
+  senses, memory/, journal/, libraries/, berceau, toolkit) et génère
+  `AIgg/Conscience/` — 19 fichiers dont `Moi.json`, `Relations.json`,
+  `Competences.json`, `README.md` et `JournalConscient.ndjson` (append-only).
+  Chaque section cite ses `SOURCES` ; **aucune valeur n'est inventée** (ce
+  n'est jamais une 2e base de données).
+- **Conscience = architecture fonctionnelle**, jamais conscience
+  philosophique/biologique ni émotions simulées (`Emotions.json` = marqueur
+  d'état réel : BORN, AWAKE, LEARNING, THINKING, WAITING, SLEEPING, PAUSED,
+  STOPPED).
+- **`Moi.json`** répond aux critères du Prompt Maître : QUI SUIS-JE,
+  IDENTIFIANT, TUTEUR, OÙ SUIS-JE, ÉTAT, JE SAIS, JE PEUX, JE NE PEUX PAS,
+  LIMITES, J'APPRENDS, BESOINS ET CENTRES D'INTÉRÊT, RELATIONS, OUTILS
+  DISPONIBLES ET AUTORITÉ, FAIT RÉCENT, APPRIS, **PROCHAINE ACTION
+  AUTORISÉE** (= capacité + permission, jamais une initiative autonome).
+- **Limites honnêtes** : méta-modèle des relations natif annoncé pour v0.4.1
+  (catégories Tuteur, Tuteurs d'autres AIgg, Amis, Parent — confiance
+  explicite/progressive/traçable) ; arbre compétences/badges pour v0.4.3 ;
+  chaîne cognitive détaillée annoncée.
+- **Vie privée** : `Conscience/` est généré sur la machine et **ignoré par
+  Git** (comme `core/`, `memory/`, `journal/`).
+- CLI : `AIgg.cmd conscience [status|sync|moi|files]` + aide FR ; API
+  `GET /api/conscience` + `POST /api/conscience/sync`.
+- Tests : **230 PASS / 0 FAIL** (10 nouveaux autonettoyants §31, génération
+  dans un dossier temporaire — jamais dans le dépôt).
+
 ## v0.3.7 — 2026-09-11 — la culture du tuteur (preset `culture`, inspiré d'ARTE)
 
 - **Preset `culture` — 27 connaissances vérifiées** dans l'esprit de la ligne
