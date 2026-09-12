@@ -16,7 +16,9 @@ la politique est `Restricted`).
 | `.\AIgg.cmd berceau [set <taille>|check|level]` | Quota d'espace (1 Go par défaut) : statut, `set` change l'allocation (ex. 2G), `check` mesure et demande si à l'étroit, `level` nomme l'habitation selon le quota (v0.3.12, `level` en v0.3.13) — les seuils sont prédictifs, jamais une obligation (v0.3.14) |
 | `.\AIgg.cmd health` | Santé du système : les 14 points du plan (état, niveau, espace, bibliothèques, outils, compétences, permissions, sens, tâches, erreurs récentes, sauvegardes) — v0.3.13 |
 | `.\AIgg.cmd conscience [status\|sync\|moi\|files]` | Couche de synthèse fonctionnelle de soi (v0.4.0) : `sync` (re)génère `AIgg/Conscience/` (19 fichiers, dont `Moi.json`), `moi` affiche la synthèse, `files` liste les sections, défaut = état du dossier. Chaque section cite ses `SOURCES`, jamais une 2e base ; `Conscience/` est privé et ignoré par Git |
-| `.\AIgg.cmd tests` | Auto-diagnostics (230 vérifications en v0.4.0) |
+| `.\AIgg.cmd relations [list\|add\|trust\|log\|rm\|restore]` | Relations natives (v0.4.1) : source privée `relations/relations.ndjson` ; catégories Tuteur/TuteurIgg/AmiHumain/AmiIgg/Parent/Autres ; confiance explicite progressive traçable (0→3, `trust` = +1), une relation entre tuteurs ne crée jamais automatiquement de confiance entre AIgg ; Parent = filiation structurelle jamais propriété ; archivage réversible |
+| `.\AIgg.cmd interests [list\|add\|intensify\|log\|rm\|restore\|priorities]` | Intérêts (v0.4.2) : priorités internes (APPRENDRE, COMPRENDRE, INTEGRITE, EXPLORER, COMMUNIQUER, COMPETENCES, OBJECTIFS) + centres d'intérêt natifs, source privée `interests/interests.ndjson` ; intensité explicite progressive traçable (0→3, plafond 3, `intensify` = +1, TRANSACTIONS) ; jamais de contournement des permissions (capacité ≠ permission), aucune reproduction ni action externe automatique ; archivage réversible ; `priorities` liste les priorités et la règle |
+| `.\AIgg.cmd tests` | Auto-diagnostics (254 vérifications en v0.4.2) |
 | `.\AIgg.cmd docs-check` | Audit des docs (versions, compteurs) — lecture seule |
 
 ## Conversation et mémoire

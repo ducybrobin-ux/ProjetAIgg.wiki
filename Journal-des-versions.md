@@ -2,6 +2,61 @@
 
 Format : `[version] date — type : description`.
 
+## v0.4.2 — 2026-09-12
+**Ajout : les Intérêts — priorités internes + centres d'intérêt natifs**
+
+- Module `src/interests.js` ; source privée **`interests/interests.ndjson`**
+  (ignorée par Git, comme `core/`, `memory/`, `journal/`). La couche Conscience
+  reste une synthèse dérivée qui cite cette source.
+- **7 priorités internes** : `APPRENDRE`, `COMPRENDRE`, `INTEGRITE` (maintenir
+  mon intégrité), `EXPLORER`, `COMMUNIQUER`, `COMPETENCES` (développer des
+  compétences), `OBJECTIFS`.
+- **Centre d'intérêt** = sujet + priorité + intensité **EXPLICITE,
+  PROGRESSIVE et TRACABLE** : 0 non exprimé → 1 intérêt déclaré → 2 intérêt
+  approfondi → 3 intérêt engagé, plafond 3 ; chaque action est consignée dans
+  `TRANSACTIONS` (`CREATION`, `INTENSITE:N`, `ARCHIVE`, `RESTORE`),
+  journalisée (`INTEREST_ADDED` / `INTEREST_INTENSIFIED` / `INTEREST_ARCHIVED`
+  / `INTEREST_RESTORED`) et mémorisée (famille `knowledge`).
+- **Règle d'or** : les priorités/intérêts ne contournent **jamais** les
+  permissions (capacité ≠ permission) et ne peuvent jamais déclencher
+  automatiquement une reproduction ni une action externe.
+- **Archivage réversible** et tracé.
+- CLI : `AIgg.cmd interests [list|add|intensify|log|rm|restore|priorities]` +
+  aide FR ; API `GET/POST /api/interests` + champ `interests` dans `/api/state`.
+- Conscience : `Conscience/Besoins.json` (`PRIORITES_INTERNES` + `REGLE`),
+  `CentresInterets.json` (intérêts natifs + `POIDS_REELS_PAR_DOMAINE`),
+  Intentions, Objectifs et `Moi.json` (`BESOINS_ET_CENTRES_D_INTERET`) citent
+  la source native — jamais une 2e base.
+- Tests : **254 PASS / 0 FAIL** (12 nouveaux autonettoyants §33).
+
+## v0.4.1 — 2026-09-12
+**Ajout : la fonction native Relations — confiance explicite, progressive et traçable**
+
+- Module `src/relations.js` ; source privée **`relations/relations.ndjson`**
+  (ignorée par Git, comme `core/`, `memory/`, `journal/`). La couche Conscience
+  reste une synthèse dérivée qui cite cette source.
+- **Catégories** (Prompt Maître) : `Tuteur`, `TuteurIgg` (tuteur d'un autre
+  AIgg), `AmiHumain`, `AmiIgg`, `Parent`, `Autres`.
+- **CONFIANCE EXPLICITE** : toute relation démarre au niveau 0, jamais
+  implicite. **Règle centrale** : une relation entre tuteurs ne crée JAMAIS
+  automatiquement une relation de confiance entre AIgg.
+- **CONFIANCE PROGRESSIVE et TRACABLE** : `trust` augmente d'exactement 1
+  niveau (0 inconnue → 1 connaissance explicite → 2 confiance progressive →
+  3 confiance établie), plafond 3 ; chaque action est consignée dans
+  `TRANSACTIONS` (CREATION, TRUST:N, ARCHIVE, RESTORE), journalisée
+  (RELATION_ADDED / RELATION_TRUST / RELATION_ARCHIVED / RELATION_RESTORED) et
+  mémorisée (famille `relations`).
+- **Parent = filiation structurelle, jamais une propriété** : la descendance
+  porte sa propre identité et n'hérite jamais automatiquement de secrets,
+  permissions ni accès aux outils.
+- **Archivage réversible** et tracé.
+- CLI : `AIgg.cmd relations [list|add|trust|log|rm|restore]` + aide FR ; API
+  `GET/POST /api/relations` + champ `relations` dans `/api/state`.
+- Conscience : `Conscience/Relations.json` cite la source native
+  (tuteur dérivé de `core/identity.json` + relations natives) et expose
+  `REVUE`, `PARENT`, `CATEGORIES` ; `Moi.json` → `RELATIONS` à jour.
+- Tests : **242 PASS / 0 FAIL** (12 nouveaux autonettoyants §32).
+
 ## v0.4.0 — 2026-09-12
 **Ajout : la couche Conscience — socle + Moi.json (synthèse fonctionnelle de soi)**
 
