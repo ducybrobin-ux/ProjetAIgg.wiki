@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-13 · CORE_VERSION 0.5.0 · Suite de tests : 290 PASS / 0 FAIL.
+Dernière mise à jour : 2026-09-13 · CORE_VERSION 0.5.1 · Suite de tests : 297 PASS / 0 FAIL.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -192,23 +192,44 @@ Dernière mise à jour : 2026-09-13 · CORE_VERSION 0.5.0 · Suite de tests : 29
 | Flux `PROPOSED → CONSENTED → AUTHORIZED`, refus tracé (REFUSER) bloquant, archivage réversible | IMPLEMENTED | `descend_refus_trace`, `descend_archive_restore` |
 | Journal (`DESCENDANCE_*`) + souvenir mémoire famille `relations`, traçabilité de la filiation | IMPLEMENTED | `descend_journal_trace` |
 | Synthèse Conscience : `Relations.json` (bloc `DESCENDANCE`), `Moi.json`, `Limites.json` (création non implémentée, honnêtement signalée) | IMPLEMENTED | `descend_conscience_integree` |
-| CLI `AIgg.cmd descendance [list\|propose\|consent\|authorize\|refuse\|check\|compat\|log\|rm\|restore\|status]` + aide FR ; API `/api/descendance` (GET/POST) | IMPLEMENTED | CLI testé + smoke |
+| CLI `AIgg.cmd descendance [list|propose|consent|authorize|refuse|check|compat|log|rm|restore|status]` + aide FR ; API `/api/descendance` (GET/POST) | IMPLEMENTED | CLI testé + smoke |
 | Tests autonettoyants (fichier temp, mémoire `relations` et journal restaurés, dépôt jamais modifié) | IMPLEMENTED | `descend_aucune_pollution_depot` |
 
-## Cognition — orchestration cognitive, SOCLE (v0.5.0, testé réellement)
+## Cognition — orchestration cognitive (SOCLE v0.5.0, testée réellement)
 
 | Composant | Statut | Preuve |
 |---|---|---|
-| `src/cognition.js` : orchestration en 11 états (RAPPEL_MÉMOIRE → JE_SAIS, RAPPEL_BIBLIOTHEQUE → J_AI_TROUVE, UNKNOWN → JE_PEUX_CHERCHER / JE_N_AI_PAS_OUTIL_PERMISSION, J_AI_BESOIN_DE_PRECISION, etc.) | IMPLEMENTED | `cognit_memoire_je_sais`, `cognit_biblio_j_ai_trouve`, `cognit_inconnu_strategie` |
-| Rappel mémoire `recall()` : score ≥ 0.6, ≥ 2 mots, **jamais d'invention** | IMPLEMENTED | `cognit_memoire_je_sais` |
-| Rappel bibliothèque : titre exact ou score ≥ 12 (MIN_LIBRARY_SCORE) | IMPLEMENTED | `cognit_biblio_j_ai_trouve` |
-| Manque diagnostiqué (journalisé) : `missing` + plan 3 étapes + sources | IMPLEMENTED | `cognit_inconnu_strategie` |
-| Outils candidats `catalogTools()` = **installed && authorized** (jamais exécutés) — capacité ≠ permission, jamais de contournement de contract.js | IMPLEMENTED | `cognit_aucun_outil_execute` |
-| Besoin `QUESTION` posé via needs.js quand l'apprentissage est ouvert (« apprends-moi X ») | IMPLEMENTED | `cognit_tuteur_question`, `cognit_tuteur_reponse` |
-| Activités console réelles (aucune activité fictive), stratégie ordonnée web/ia/email/gmail/notebook | IMPLEMENTED | `cognit_activite_reelle`, `cognit_inconnu_strategie` |
-| Journal des traces `COGNITION_*` (MEMORY_HIT, LIBRARY_HIT, UNKNOWN, AMBIGUOUS) | IMPLEMENTED | `cognit_journal_trace` |
-| Tunnel talk fallback → orchestration ; champ `.cognition` exposé (`cognitiveResult` : workId, status, intent, confiance, activités, sources, plan, manque, besoin, stratégie, candidats) ; `/api/talk` renvoie `cognition` | IMPLEMENTED | CLI + smoke `/api/talk` |
-| CLI `AIgg.cmd cognition "question"` + aide FR | IMPLEMENTED | CLI testé |
+| `src/cognition.js` : l'orchestrateur cognitif du Prompt Maître est du **code** — cycle réel : rappel mémoire → recherche bibliothèque → diagnostic du manque → plan + outils candidats (COMPRENDRE→…→APPRENDRE), **sans jamais exécuter d'outil** | IMPLEMENTED | `cognit_*` (section 36) |
+| **11 états cognitifs** (`STATES`) : JE_SAIS, JE_NE_SAIS_PAS, JE_NE_COMPRENDS_PAS, JE_PEUX_CHERCHER, JE_CHERCHE, J_AI_TROUVE, JE_DOIS_VERIFIER, J_AI_BESOIN_DE_PRECISION, JE_DOIS_DEMANDER_AU_TUTEUR, JE_N_AI_PAS_OUTIL_PERMISSION, PAS_DE_REPONSE_FIABLE | IMPLEMENTED | `cognit_inconnu_strategie` |
+| Rappel **mémoire** honnête (jamais une invention : score ≥ 0,6 et ≥ 2 mots communs) → `JE_SAIS` + source `MEMORY` (confiance) | IMPLEMENTED | `cognit_memoire_je_sais` |
+| Rappel **bibliothèque** L2 (correspondance exacte ou score ≥ `MIN_LIBRARY_SCORE=12`) → `J_AI_TROUVE` + provenance `LIBRARY` (titre, bibliothèque, extrait) | IMPLEMENTED | `cognit_biblio_j_ai_trouve` |
+| **Manque diagnostiqué** et journalisé (objet `missing`, `plan`) → `JE_PEUX_CHERCHER` (outil utilisable) ou `JE_N_AI_PAS_OUTIL_PERMISSION` ; stratégie réelle (`canSearch`, `bestTool`, `explanation`) | IMPLEMENTED | `cognit_inconnu_strategie` |
+| **Outils candidats** catalogués via `toolkit.discoverAll` : interactions du manifeste + `utilisable = installé ET autorisé` — **CAPACITÉ ≠ PERMISSION, jamais contourné** | IMPLEMENTED | `cognit_aucun_outil_execute` |
+| **AUCUNE exécution d'outil** en socle (plan préparé) ; la recherche Web réelle est **faite en v0.5.1** (perception outils multi-sources) ; l'IA externe reste à **sollicitation explicite** (jamais automatique) — apprentissage & IA en v0.5.2 | IMPLEMENTED | `cognit_aucun_outil_execute`, `cognit_activite_reelle` |
+| Activités **réelles** uniquement (opérations effectivement réalisées) : `RAPPEL_MEMOIRE`, `RAPPEL_BIBLIOTHEQUE` | IMPLEMENTED | `cognit_activite_reelle` |
+| Besoin de **précision** via `needs.js` (type `QUESTION`, jamais un devin) pour les apprentissages ouverts (« apprends-moi X ») | IMPLEMENTED | `cognit_tuteur_question` |
+| Réponse du tuteur → **mémorisation** + besoin `FULFILLED` (cycle APPRENDRE) | IMPLEMENTED | `cognit_tuteur_reponse` |
+| Journalisation légère `COGNITION_MEMORY_HIT` / `_LIBRARY_HIT` / `_AMBIGUOUS` / `_UNKNOWN` (WORK_ID, question, source, score, plan) | IMPLEMENTED | `cognit_journal_trace` |
+| Conversation honnête : « Je ne sais pas encore répondre à cela (…) — État cognitif : … » + stratégie ; `/api/talk` et `talk` CLI exposent le résultat cognitif (`cognition.*`) | IMPLEMENTED | `cognit_inconnu_strategie` + `conversation_honnete` |
+| CLI `AIgg.cmd cognition "question"` + aide FR (état, activités réelles, sources, plan, outils candidats) | IMPLEMENTED | CLI testé réellement |
+| Tests autonettoyants (bibliothèque temp, mémoire, besoins, conversation, état et journal restaurés, dépôt jamais modifié) | IMPLEMENTED | `cognit_*` (§36) |
+
+## Perception outils — auto-perception Web multi-sources (v0.5.1, testée réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| `perceive()` (async) : exécution **réelle** de l'outil Web multi-sources via le Contrat Commun (`contract.executeTool`, jamais contourné) — uniquement quand la stratégie a choisi `web` (question factuelle) et que web est utilisable | IMPLEMENTED | `percep_reussite`, `percep_talk_integree` |
+| `perceptionQuery()` : question transformée en requête (ponctuation retirée) | IMPLEMENTED | `percep_query_neutre` |
+| Recherche + lecture multi-sources (`search` / `read`, `maxSources`=3, `readTimeout`=10 s) | IMPLEMENTED | `percep_reussite` |
+| `concordance()` : deux sources s'accordent si ≥ 2 mots de contenu partagés → niveaux haute (0.8) / moyenne (0.5) / faible (0.3), jamais d'invention | IMPLEMENTED | `percep_concordance_haute`, `percep_concordance_faible` |
+| Échec honnête `PAS_DE_REPONSE_FIABLE` (recherche vide ou lectures infructueuses) — « je ne sais pas encore » | IMPLEMENTED | `percep_pas_de_source` |
+| Sans outil web utilisable : travail cognitif inchangé, **aucune exécution** | IMPLEMENTED | `percep_sans_outil` |
+| Rappel systématique : « une information trouvée sur le Web n'est jamais une vérité automatique » | IMPLEMENTED | `percep_reussite` |
+| **IA externe JAMAIS automatique** : aucune réponse `EXTERNAL_IA` ; l'outil `ia` reste à sollicitation explicite | IMPLEMENTED | `percep_reussite`, `percep_talk_integree` |
+| Intégration conversationnelle : `/api/talk` et `talk` CLI auto-perçoivent quand web est le meilleur outil ; intent `PERCEPTION` ; `cognition.perception` exposé | IMPLEMENTED | `percep_talk_integree` |
+| Journalisation `COGNITION_PERCEPTION_START` / `_NONE` / `_FOUND` (WORK_ID, requête, sources, concordance, confiance) | IMPLEMENTED | perception réelle (journal) |
+| CLI `AIgg.cmd cognition "…" --perceive` (perception réelle, ou « meilleur outil ≠ web : IA externe jamais automatique ») | IMPLEMENTED | CLI testé réellement |
+| Tests hermetiques (catalogue et outils injectés, aucun réseau réel, journal restauré) | IMPLEMENTED | `percep_*` (§37) |
 
 ## Conscience — couche de synthèse fonctionnelle (v0.4.0, testé réellement)
 
@@ -264,7 +285,8 @@ Dernière mise à jour : 2026-09-13 · CORE_VERSION 0.5.0 · Suite de tests : 29
 
 - Réception e-mail (IMAP) : **non faite** (PHASE 4 en cours — l'envoi SMTP est fait).
 - Connecteurs Google restants : Drive / Docs / Sheets (PHASE 4-5) — identifiants OAuth à ranger dans le coffre-fort `vault`. Gmail : moteur fait, OAuth2 réel en attente.
-- IA externe comme OUTIL (porté par Connecteurs IA : outil, jamais le cerveau).
+- IA externe comme OUTIL (porté par Connecteurs IA : outil, jamais le cerveau). La **perception Web multi-sources** est **faite en v0.5.1** (comparée, concordance, jamais une vérité automatique) ; l'IA externe (outil `ia`) reste **jamais automatique** — sollicitation explicite uniquement.
+- Apprentissage borné de l'orchestrateur (v0.5.2 — apprentissage & IA : apprendre des échecs et des succès, jamais de badge ni de permission automatique).
 - Voix (synthèse + reconnaissance), vision (caméra) : sens/outils futurs.
 - Hébergement Web et publication contrôlée (PHASE 6-7).
 - Acquisition autonome d'outils sous contrôle du tuteur (PHASE 8).

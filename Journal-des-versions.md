@@ -2,6 +2,30 @@
 
 Format : `[version] date — type : description`.
 
+## v0.5.1 — 2026-09-13
+**Ajout : la PERCEPTION outils — auto-perception Web multi-sources réellement exécutée et comparée, concordance, jamais IA externe automatique**
+
+- **`perceive()` (async)** dans `src/cognition.js` : l'orchestrateur **exécute**
+  réellement l'outil Web multi-sources via le **Contrat Commun**
+  (`contract.executeTool`, jamais contourné) — uniquement quand la stratégie a
+  choisi `web` (question factuelle) et que web est utilisable (installé ET autorisé).
+- **`perceptionQuery()`** : question transformée en requête (ponctuation retirée).
+- **Recherche + lecture multi-sources** : `search` / `read`, `maxSources` 3,
+  `readTimeout` 10 s.
+- **`concordance()`** : deux sources s'accordent si ≥ 2 mots de contenu partagés →
+  haute (0.8) / moyenne (0.5) / faible (0.3) — jamais d'invention.
+- Succès → `J_AI_TROUVE` + provenance ; échec honnête → `PAS_DE_REPONSE_FIABLE`
+  (« je ne sais pas encore ») ; sans outil web → travail cognitif inchangé.
+- Rappel systématique : « une information trouvée sur le Web n'est jamais une
+  vérité automatique ». **IA externe JAMAIS automatique** (l'outil `ia` reste à
+  sollicitation explicite du tuteur).
+- **Tunnel conversation** : `talk.respond` (wrapper synchrone, moteur interne
+  `_respond` async) auto-perçoit quand web est le meilleur outil → intent
+  `PERCEPTION`, `cognition.perception` exposé ; `/api/talk` envoie le résultat ;
+  CLI `AIgg.cmd cognition "..." --perceive`.
+- Tests : **297 PASS / 0 FAIL** (7 nouveaux autonettoyants §37, tout injecté,
+  aucun réseau réel).
+
 ## v0.5.0 — 2026-09-13
 **Ajout : le SOCLE de la Cognition / orchestration cognitive — rappel mémoire/bibliothèque, diagnostic du manque, plan, capacité jamais une permission**
 
