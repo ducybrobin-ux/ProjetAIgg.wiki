@@ -2,6 +2,33 @@
 
 Format : `[version] date — type : description`.
 
+## v0.5.0 — 2026-09-13
+**Ajout : le SOCLE de la Cognition / orchestration cognitive — rappel mémoire/bibliothèque, diagnostic du manque, plan, capacité jamais une permission**
+
+- Module `src/cognition.js` : l'orchestration est du **code** (11 états :
+  `RAPPEL_MÉMOIRE`→`JE_SAIS`, `RAPPEL_BIBLIOTHEQUE`→`J_AI_TROUVE`,
+  `UNKNOWN`→`JE_PEUX_CHERCHER` / `JE_N_AI_PAS_OUTIL_PERMISSION`,
+  `J_AI_BESOIN_DE_PRECISION`, etc.).
+- **Rappel mémoire `recall()`** : score ≥ 0.6 et ≥ 2 mots, **jamais d'invention**.
+- **Rappel bibliothèque** : titre exact ou score ≥ 12 (`MIN_LIBRARY_SCORE`).
+- **Manque diagnostiqué et journalisé** : `missing` + plan en 3 étapes + sources.
+- **Outils candidats `catalogTools()` = installed && authorized** — **aucun outil
+  exécuté**, capacité ≠ permission, jamais de contournement de `contract.js`.
+- **Besoin `QUESTION`** posé via `needs.js` quand l'apprentissage est ouvert
+  (« apprends-moi X ») ; réponse traitée.
+- **Activités console réelles** (jamais fictives) ; stratégie ordonnée
+  `web → ia → email → gmail → notebook` ; journal `COGNITION_*`
+  (MEMORY_HIT, LIBRARY_HIT, UNKNOWN, AMBIGUOUS).
+- **Tunnel conversation** : le fallback de `talk.js` → orchestration ; le champ
+  `.cognition` est exposé (`cognitiveResult` : workId, status, intent, confiance,
+  activités, sources, plan, manque, besoin, stratégie, candidats) ;
+  `/api/talk` renvoie aussi `cognition`.
+- CLI : `AIgg.cmd cognition "question"` + aide FR ; `AIgg.cmd` sans argument
+  lance désormais le serveur web (http://127.0.0.1:8070/).
+- **IA externe (Web/IA) = v0.5.1** : perception des outils multi-sources, jamais
+  le cerveau (outil facultatif, révocable, permissionné).
+- Tests : **290 PASS / 0 FAIL** (8 nouveaux autonettoyants §36).
+
 ## v0.4.4 — 2026-09-12
 **Ajout : le SOCLE de la Descendance / procréation — filiation, consentement et autorisation explicites, héritage jamais automatique**
 

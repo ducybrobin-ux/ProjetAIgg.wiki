@@ -5,7 +5,7 @@
 > fait) / `BLOCKED` (bloqué). Une fonction n'est jamais déclarée terminée sans
 > test réel (PASS).
 
-Dernière mise à jour : 2026-09-12 · CORE_VERSION 0.4.4 · Suite de tests : 282 PASS / 0 FAIL.
+Dernière mise à jour : 2026-09-13 · CORE_VERSION 0.5.0 · Suite de tests : 290 PASS / 0 FAIL.
 
 ## Socle N0 — grande suite (testé réellement)
 
@@ -194,6 +194,21 @@ Dernière mise à jour : 2026-09-12 · CORE_VERSION 0.4.4 · Suite de tests : 28
 | Synthèse Conscience : `Relations.json` (bloc `DESCENDANCE`), `Moi.json`, `Limites.json` (création non implémentée, honnêtement signalée) | IMPLEMENTED | `descend_conscience_integree` |
 | CLI `AIgg.cmd descendance [list\|propose\|consent\|authorize\|refuse\|check\|compat\|log\|rm\|restore\|status]` + aide FR ; API `/api/descendance` (GET/POST) | IMPLEMENTED | CLI testé + smoke |
 | Tests autonettoyants (fichier temp, mémoire `relations` et journal restaurés, dépôt jamais modifié) | IMPLEMENTED | `descend_aucune_pollution_depot` |
+
+## Cognition — orchestration cognitive, SOCLE (v0.5.0, testé réellement)
+
+| Composant | Statut | Preuve |
+|---|---|---|
+| `src/cognition.js` : orchestration en 11 états (RAPPEL_MÉMOIRE → JE_SAIS, RAPPEL_BIBLIOTHEQUE → J_AI_TROUVE, UNKNOWN → JE_PEUX_CHERCHER / JE_N_AI_PAS_OUTIL_PERMISSION, J_AI_BESOIN_DE_PRECISION, etc.) | IMPLEMENTED | `cognit_memoire_je_sais`, `cognit_biblio_j_ai_trouve`, `cognit_inconnu_strategie` |
+| Rappel mémoire `recall()` : score ≥ 0.6, ≥ 2 mots, **jamais d'invention** | IMPLEMENTED | `cognit_memoire_je_sais` |
+| Rappel bibliothèque : titre exact ou score ≥ 12 (MIN_LIBRARY_SCORE) | IMPLEMENTED | `cognit_biblio_j_ai_trouve` |
+| Manque diagnostiqué (journalisé) : `missing` + plan 3 étapes + sources | IMPLEMENTED | `cognit_inconnu_strategie` |
+| Outils candidats `catalogTools()` = **installed && authorized** (jamais exécutés) — capacité ≠ permission, jamais de contournement de contract.js | IMPLEMENTED | `cognit_aucun_outil_execute` |
+| Besoin `QUESTION` posé via needs.js quand l'apprentissage est ouvert (« apprends-moi X ») | IMPLEMENTED | `cognit_tuteur_question`, `cognit_tuteur_reponse` |
+| Activités console réelles (aucune activité fictive), stratégie ordonnée web/ia/email/gmail/notebook | IMPLEMENTED | `cognit_activite_reelle`, `cognit_inconnu_strategie` |
+| Journal des traces `COGNITION_*` (MEMORY_HIT, LIBRARY_HIT, UNKNOWN, AMBIGUOUS) | IMPLEMENTED | `cognit_journal_trace` |
+| Tunnel talk fallback → orchestration ; champ `.cognition` exposé (`cognitiveResult` : workId, status, intent, confiance, activités, sources, plan, manque, besoin, stratégie, candidats) ; `/api/talk` renvoie `cognition` | IMPLEMENTED | CLI + smoke `/api/talk` |
+| CLI `AIgg.cmd cognition "question"` + aide FR | IMPLEMENTED | CLI testé |
 
 ## Conscience — couche de synthèse fonctionnelle (v0.4.0, testé réellement)
 
