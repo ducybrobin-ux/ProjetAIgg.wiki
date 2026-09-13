@@ -1,4 +1,4 @@
-﻿# État du projet
+# État du projet
 
 > Document de **réalité actuelle**, mis à jour à chaque échange de travail.
 > Statuts : `IMPLEMENTED` (testé) / `PARTIAL` (partiel) / `PLANNED` (prévu non
